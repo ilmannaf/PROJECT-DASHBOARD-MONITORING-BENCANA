@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   Phone,
@@ -453,12 +454,93 @@ export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [trackingModalOpen, setTrackingModalOpen] = useState(false);
   const sectionsRef = useRef(null);
+  const navRef = useRef(null);
+  const navContentRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const navContent = navContentRef.current;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!nav || !navContent || prefersReduced) return;
+
+    const surfaceFrames = [
+      {
+        backgroundColor: "rgba(0, 0, 0, 0.2)",
+        boxShadow: "0 0 0 rgba(2, 8, 23, 0)",
+      },
+      {
+        backgroundColor: isDark ? "rgb(24, 34, 53)" : "rgba(255, 255, 255, 0.94)",
+        boxShadow: "0 10px 28px rgba(2, 8, 23, 0.14)",
+      },
+    ];
+    const compactFrames = [
+      { paddingTop: "16px", paddingBottom: "16px" },
+      { paddingTop: "9px", paddingBottom: "9px" },
+    ];
+
+    let animations = [];
+    if (typeof window.ScrollTimeline === "function") {
+      try {
+        const timeline = new window.ScrollTimeline({
+          source: document.documentElement,
+          axis: "block",
+        });
+        animations.push(
+          nav.animate(surfaceFrames, {
+            fill: "both",
+            timeline,
+            rangeStart: "0px",
+            rangeEnd: "120px",
+          }),
+        );
+        animations.push(
+          navContent.animate(compactFrames, {
+            fill: "both",
+            timeline,
+            rangeStart: "0px",
+            rangeEnd: "120px",
+          }),
+        );
+      } catch {
+        animations.forEach((animation) => animation.cancel());
+        animations = [];
+      }
+    }
+
+    let removeFallbackListener = () => {};
+    if (animations.length === 0) {
+      animations = [
+        nav.animate(surfaceFrames, { duration: 120, fill: "both" }),
+        navContent.animate(compactFrames, { duration: 120, fill: "both" }),
+      ];
+      animations.forEach((animation) => animation.pause());
+
+      const updateProgress = () => {
+        const progress = Math.min(Math.max(window.scrollY, 0), 120);
+        animations.forEach((animation) => {
+          animation.currentTime = progress;
+        });
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+      removeFallbackListener = () =>
+        window.removeEventListener("scroll", updateProgress);
+    }
+
+    return () => {
+      removeFallbackListener();
+      animations.forEach((animation) => animation.cancel());
+    };
+  }, [isDark]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -509,7 +591,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="landing-page min-h-screen bg-white">
       {/* ===== HERO: FULL-BLEED IMAGE ===== */}
       <section className="relative h-[85vh] min-h-[600px] w-full overflow-hidden">
         <img
@@ -525,12 +607,11 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
 
         {/* ===== NAVBAR (transparent over photo, scroll-aware) ===== */}
-        <nav className={`absolute top-0 left-0 z-50 w-full transition-all duration-500 ${
-          scrolled
-            ? "bg-white/90 backdrop-blur-xl border-b border-white/20 shadow-lg shadow-black/5"
-            : "bg-black/20 backdrop-blur-md"
-        }`}>
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
+        {createPortal(
+          <nav ref={navRef} className={`landing-scroll-header fixed top-0 left-0 z-50 w-full ${
+            scrolled ? "is-scrolled border-b border-white/20" : "border-b border-transparent"
+          }`}>
+          <div ref={navContentRef} className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
             <div className="flex items-center gap-3">
               <img
                 src="/assets/logo-bpbd.jpg"
@@ -659,7 +740,9 @@ export default function LandingPage() {
               </button>
             </div>
           )}
-        </nav>
+        </nav>,
+          document.body,
+        )}
 
         {/* Content — bottom left */}
         <div className="absolute inset-0 flex items-end">
@@ -826,7 +909,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-500 to-orange-500 py-20 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-700 to-orange-700 py-20 text-white">
         <div className="absolute inset-0 pointer-events-none">
           <div
             className="absolute inset-0 opacity-[0.03]"
@@ -859,7 +942,7 @@ export default function LandingPage() {
           <h2 className="mb-3 text-3xl font-extrabold tracking-tight lg:text-4xl xl:text-5xl">
             Ada Kejadian Bencana?
           </h2>
-          <p className="mx-auto max-w-lg text-sm text-white/70 lg:text-base">
+          <p className="mx-auto max-w-lg text-sm text-white lg:text-base">
             Setiap detik berharga dalam situasi darurat. Tim BPBD siap membantu
             Anda kapan saja.
           </p>
@@ -922,7 +1005,7 @@ export default function LandingPage() {
               </svg>
             </div>
             <div className="text-left">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-white">
                 Hubungi Darurat
               </p>
               <p className="text-lg font-extrabold tracking-tight">
@@ -1164,8 +1247,8 @@ function FeatureCard({ icon, title, description }) {
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-7 transition-all duration-400 hover:shadow-xl hover:shadow-gray-200/50 hover:-translate-y-1 hover:border-brand-100/50">
       <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-gradient-to-br from-brand-500 to-orange-500 opacity-[0.04] blur-3xl transition-all duration-700 group-hover:opacity-[0.1] group-hover:scale-150" />
-      <div className="relative">
-        <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-orange-500 text-white shadow-lg shadow-brand-500/20 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-brand-500/30 group-hover:scale-105">
+      <div className="relative text-center">
+        <div className="mx-auto mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-orange-500 text-white shadow-lg shadow-brand-500/20 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-brand-500/30 group-hover:scale-105">
           {icon}
         </div>
         <h3 className="font-bold text-gray-900 mb-2 text-[15px]">{title}</h3>
