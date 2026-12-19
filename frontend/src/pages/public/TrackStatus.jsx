@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { trackReport } from '../../services/reportService';
 
@@ -10,9 +11,9 @@ const STATUS_LABELS = {
   selesai: 'Selesai',
 };
 
-export default function TrackStatus() {
+export default function TrackStatus({ isModal = false, onClose, initialCode = '' }) {
   const [searchParams] = useSearchParams();
-  const [code, setCode] = useState(searchParams.get('code') || '');
+  const [code, setCode] = useState(initialCode || searchParams.get('code') || '');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -55,18 +56,32 @@ export default function TrackStatus() {
   };
 
   useEffect(() => {
+    if (!isModal) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isModal, onClose]);
+
+  useEffect(() => {
     const timer = setTimeout(() => {
       setShowContent(true);
       const history = JSON.parse(localStorage.getItem('trackHistory') || '[]');
       setSearchHistory(history);
-      const codeFromUrl = searchParams.get('code');
+      const codeFromUrl = initialCode || searchParams.get('code');
       if (codeFromUrl) {
         setCode(codeFromUrl);
         performSearch(codeFromUrl);
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [searchParams]);
+  }, [initialCode, searchParams]);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -80,12 +95,40 @@ export default function TrackStatus() {
 
   const currentStepIndex = result ? STATUS_STEPS.indexOf(result.report.status) : -1;
 
-  return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4">
-      <div className="max-w-md mx-auto">
-        <div className={`text-center mb-5 transition-all duration-500 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}>
-          <h1 className="text-lg font-extrabold text-gray-900">Lacak Laporan Bencana</h1>
-          <p className="text-xs text-gray-500 mt-0.5">Masukkan kode tracking untuk melihat status</p>
+  const content = (
+    <div
+      className={isModal
+        ? 'fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/55 p-3 sm:p-6'
+        : 'min-h-screen bg-gray-50 py-10 px-4'}
+      onMouseDown={isModal ? (event) => {
+        if (event.target === event.currentTarget) onClose?.();
+      } : undefined}
+    >
+      <div
+        className={isModal
+          ? 'relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-gray-50 p-4 shadow-2xl sm:p-6'
+          : 'max-w-md mx-auto'}
+        role={isModal ? 'dialog' : undefined}
+        aria-modal={isModal ? 'true' : undefined}
+        aria-labelledby={isModal ? 'track-status-title' : undefined}
+      >
+        <div className={`flex items-start gap-4 transition-all duration-500 ${isModal ? 'mb-5 pr-1 text-left' : 'mb-5 justify-center text-center'} ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}>
+          <div className="flex-1">
+            <h1 id={isModal ? 'track-status-title' : undefined} className="text-lg font-extrabold text-gray-900">Lacak Laporan Bencana</h1>
+            <p className="text-xs text-gray-500 mt-0.5">Masukkan kode tracking untuk melihat status</p>
+          </div>
+          {isModal && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup lacak status"
+              className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-200 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <form
@@ -271,4 +314,5 @@ export default function TrackStatus() {
       </div>
     </div>
   );
+  return isModal ? createPortal(content, document.body) : content;
 }

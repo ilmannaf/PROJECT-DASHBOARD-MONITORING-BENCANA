@@ -5,6 +5,7 @@ import { MapPin } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { submitReport } from "../../services/reportService";
+import TrackStatus from "./TrackStatus";
 import semarangGeojson from "../../assets/kota_semarang.json";
 
 const DISASTER_TYPES = [
@@ -92,6 +93,7 @@ export default function ReportForm() {
   const [locating, setLocating] = useState(false);
   const [gpsSuccess, setGpsSuccess] = useState(false);
   const [result, setResult] = useState(null);
+  const [trackingModalCode, setTrackingModalCode] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const mapRef = useRef(null);
@@ -252,7 +254,7 @@ export default function ReportForm() {
   if (result) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <ReportHeader />
+        <ReportHeader onTrackStatus={() => setTrackingModalCode('')} />
         <main className="max-w-xl mx-auto px-4 py-12 lg:py-16">
           <div className="result-bounce bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="bg-emerald-600 px-6 py-6 text-center">
@@ -270,20 +272,27 @@ export default function ReportForm() {
                 <p className="font-mono text-xl font-extrabold tracking-widest text-gray-900 scale-bounce-in" style={{ animationDelay: '0.3s' }}>{result.tracking_code}</p>
               </div>
               <div className="space-y-2">
-                <a href={`/lacak?code=${result.tracking_code}`} className="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg py-2.5 font-semibold text-sm transition hover:scale-[1.02] active:scale-[0.98]">Lacak Status</a>
+                <button onClick={() => setTrackingModalCode(result.tracking_code)} className="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg py-2.5 font-semibold text-sm transition hover:scale-[1.02] active:scale-[0.98]">Lacak Status</button>
                 <button onClick={resetAll} className="w-full text-sm text-gray-500 hover:text-gray-700 font-medium py-2 transition hover:scale-[1.02] active:scale-[0.98]">Kirim laporan lain</button>
               </div>
             </div>
           </div>
         </main>
         <ReportFooter />
+        {trackingModalCode !== null && (
+          <TrackStatus
+            isModal
+            initialCode={trackingModalCode}
+            onClose={() => setTrackingModalCode(null)}
+          />
+        )}
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <ReportHeader />
+      <ReportHeader onTrackStatus={() => setTrackingModalCode('')} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
         <div className={`form-section mb-8 max-w-2xl ${showForm ? 'show' : ''}`}>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-red-600 bg-red-50 border border-red-100 rounded-full px-2.5 py-0.5 mb-3">Siaga Darurat</div>
@@ -524,7 +533,7 @@ function DisasterIcon({ name, active }) {
   return <svg className={`w-5 h-5 ${stroke}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">{paths[name]}</svg>;
 }
 
-function ReportHeader() {
+function ReportHeader({ onTrackStatus }) {
   const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
@@ -536,7 +545,7 @@ function ReportHeader() {
           </div>
         </button>
         <div className="hidden sm:flex items-center gap-1">
-          <NavLinkPath to="/lacak" label="Lacak" />
+          <button onClick={onTrackStatus} className="text-xs font-medium text-gray-600 hover:text-brand-600 px-2.5 py-1.5 rounded-md hover:bg-brand-50 transition cursor-pointer">Lacak</button>
           <NavLinkPath to="/" label="Beranda" />
         </div>
       </div>

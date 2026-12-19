@@ -5,6 +5,7 @@ import { login, register, isAuthenticated, getCurrentUser, logout } from '../../
 import { getMyReports, trackReport } from '../../services/reportService';
 import { getSocket } from '../../services/socket';
 import { showToast } from '../../services/toastService';
+import TrackStatus from './TrackStatus';
 
 const STATUS_COLOR = {
   baru: 'bg-red-100 text-red-700',
@@ -19,6 +20,7 @@ export default function PublicDashboard() {
   const [error, setError] = useState('');
   const [reports, setReports] = useState([]);
   const [selectedReport, setSelectedReport] = useState(null);
+  const [trackingModalCode, setTrackingModalCode] = useState(null);
 
   const navigate = useNavigate();
 
@@ -141,6 +143,7 @@ export default function PublicDashboard() {
           navigate={navigate}
           onRefresh={loadReports}
           refreshing={refreshing}
+          onTrackStatus={setTrackingModalCode}
         />
       ) : (
         <AuthView
@@ -153,11 +156,18 @@ export default function PublicDashboard() {
           navigate={navigate}
         />
       )}
+      {trackingModalCode !== null && (
+        <TrackStatus
+          isModal
+          initialCode={trackingModalCode}
+          onClose={() => setTrackingModalCode(null)}
+        />
+      )}
     </div>
   );
 }
 
-function DashboardView({ reports, selectedReport, setSelectedReport, navigate, onRefresh, refreshing }) {
+function DashboardView({ reports, selectedReport, setSelectedReport, navigate, onRefresh, refreshing, onTrackStatus }) {
   const user = getCurrentUser('public');
 
   const total = reports.length;
@@ -364,7 +374,7 @@ function DashboardView({ reports, selectedReport, setSelectedReport, navigate, o
             </button>
             
             <button
-              onClick={() => navigate('/lacak')}
+              onClick={() => onTrackStatus('')}
               className="w-full bg-white hover:bg-gray-50 text-gray-700 px-4 py-3 rounded-xl font-semibold border-2 border-gray-200 hover:border-brand-300 transition-all flex items-center justify-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -377,7 +387,11 @@ function DashboardView({ reports, selectedReport, setSelectedReport, navigate, o
       </main>
 
       {selectedReport && (
-        <ReportModal report={selectedReport} onClose={() => setSelectedReport(null)} />
+        <ReportModal
+          report={selectedReport}
+          onClose={() => setSelectedReport(null)}
+          onTrackStatus={onTrackStatus}
+        />
       )}
     </div>
   );
@@ -658,7 +672,7 @@ function AuthView({ tab, setTab, loading, error, onLogin, onRegister, navigate }
   );
 }
 
-function ReportModal({ report, onClose }) {
+function ReportModal({ report, onClose, onTrackStatus }) {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
@@ -720,7 +734,7 @@ function ReportModal({ report, onClose }) {
           <button
             onClick={() => {
               onClose();
-              window.location.href = `/lacak?code=${report.tracking_code}`;
+              onTrackStatus(report.tracking_code);
             }}
             className="inline-block bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition"
           >

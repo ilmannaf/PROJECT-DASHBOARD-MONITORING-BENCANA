@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContextValue";
 import api from "../../services/api";
+import TrackStatus from "./TrackStatus";
 
 const GALERI_IMAGES = [
   { src: "/assets/dokumentasi1.jpeg", alt: "Dokumentasi Kegiatan 1" },
@@ -450,6 +451,7 @@ export default function LandingPage() {
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [trackingModalOpen, setTrackingModalOpen] = useState(false);
   const sectionsRef = useRef(null);
 
   useEffect(() => {
@@ -697,7 +699,7 @@ export default function LandingPage() {
                   Peta Bencana
                 </button>
                 <button
-                  onClick={() => navigate("/lacak")}
+                  onClick={() => setTrackingModalOpen(true)}
                   className="rounded-xl border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/15 hover:border-white/60"
                 >
                   Lacak Status
@@ -1081,7 +1083,7 @@ export default function LandingPage() {
                   { label: "Statistik", action: () => navigate("/statistik") },
                   { label: "Kontak", action: () => scrollToSection("kontak") },
                   { label: "Peta Bencana", action: () => navigate("/peta") },
-                  { label: "Lacak Laporan", action: () => navigate("/lacak") },
+                  { label: "Lacak Laporan", action: () => setTrackingModalOpen(true) },
                 ].map((item) => (
                   <li key={item.label}>
                     <button
@@ -1135,6 +1137,9 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      {trackingModalOpen && (
+        <TrackStatus isModal onClose={() => setTrackingModalOpen(false)} />
+      )}
     </div>
   );
 }
