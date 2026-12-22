@@ -747,7 +747,7 @@ export default function LandingPage() {
         {/* Content — bottom left */}
         <div className="absolute inset-0 flex items-end">
           <div className="mx-auto w-full max-w-7xl px-6 pb-16 sm:px-8 lg:px-12">
-            <div className="max-w-2xl space-y-5">
+            <div className="max-w-3xl space-y-5">
               <div className="hero-badge inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-orange-400"></span>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">
@@ -755,39 +755,39 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <p className="hero-subtitle text-sm font-semibold uppercase tracking-[0.2em] text-orange-200 sm:text-base">
+              <p className="hero-subtitle text-base font-semibold uppercase tracking-[0.2em] text-orange-200 sm:text-lg">
                 Sistem Pelaporan dan Monitoring Bencana
               </p>
 
-              <h1 className="hero-title text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+              <h1 className="hero-title text-6xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl lg:text-8xl">
                 BPBD Kota Semarang
               </h1>
 
-              <p className="hero-desc max-w-lg text-[15px] leading-relaxed text-white/70 sm:text-base">
+              <p className="hero-desc max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
                 Laporkan kejadian bencana secara cepat dan akurat. Pantau
                 status penanganan secara real-time.
               </p>
+            </div>
 
-              <div className="hero-btn flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  onClick={() => navigate("/lapor")}
-                  className="rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-brand-600/30 transition-all duration-300 hover:from-brand-600 hover:to-brand-700 hover:shadow-2xl hover:shadow-brand-600/40 hover:scale-[1.03] active:scale-[0.97]"
-                >
-                  Laporkan Bencana
-                </button>
-                <button
-                  onClick={() => navigate("/peta")}
-                  className="rounded-xl border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 hover:border-white/40 hover:shadow-lg"
-                >
-                  Peta Bencana
-                </button>
-                <button
-                  onClick={() => setTrackingModalOpen(true)}
-                  className="rounded-xl border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/15 hover:border-white/60"
-                >
-                  Lacak Status
-                </button>
-              </div>
+            <div className="hero-btn mt-8 grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
+              <button
+                onClick={() => navigate("/lapor")}
+                className="flex items-center justify-center rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-brand-600/30 transition-all duration-300 hover:from-brand-600 hover:to-brand-700 hover:shadow-2xl hover:shadow-brand-600/40 hover:scale-[1.03] active:scale-[0.97] sm:text-lg"
+              >
+                Laporkan Bencana
+              </button>
+              <button
+                onClick={() => navigate("/peta")}
+                className="flex items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 hover:border-white/40 hover:shadow-lg sm:text-lg"
+              >
+                Peta Bencana
+              </button>
+              <button
+                onClick={() => setTrackingModalOpen(true)}
+                className="flex items-center justify-center rounded-2xl border border-white/40 px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:bg-white/15 hover:border-white/60 sm:text-lg"
+              >
+                Lacak Status
+              </button>
             </div>
           </div>
         </div>
