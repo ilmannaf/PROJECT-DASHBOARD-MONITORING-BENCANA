@@ -90,7 +90,7 @@ exports.updateAirBersihStatus = async (req, res) => {
     const { id } = req.params;
     const { status, note, bukti_dukung_url } = req.body;
 
-    const validStatuses = ['pending', 'diproses', 'selesai'];
+    const validStatuses = ['pending', 'disetujui', 'ditolak', 'diproses', 'selesai'];
     if (!validStatuses.includes(status)) {
       return res.status(400).json({ message: 'Status tidak valid' });
     }
@@ -560,6 +560,8 @@ exports.getBidang3Stats = async (req, res) => {
       SELECT
         COUNT(*) as total,
         SUM(status = 'pending') as pending,
+        SUM(status = 'disetujui') as disetujui,
+        SUM(status = 'ditolak') as ditolak,
         SUM(status = 'diproses') as diproses,
         SUM(status = 'selesai') as selesai
       FROM air_bersih_proposals

@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS air_bersih_proposals (
   kelurahan VARCHAR(100) NOT NULL,
   kecamatan VARCHAR(100),
   usulan_description TEXT,
-  status ENUM('pending', 'diproses', 'selesai') DEFAULT 'pending',
+  status ENUM('pending', 'disetujui', 'ditolak', 'diproses', 'selesai') DEFAULT 'pending',
   bukti_dukung_url VARCHAR(500),
   created_by INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

@@ -2,13 +2,15 @@ import { useState, useEffect } from "react";
 import bidang3Service from "../../services/bidang3Service";
 import { getDisasterRecords } from "../../services/disasterService";
 import { isAdmin } from "../../services/authService";
-import { Droplets, Search, Plus, X, Trash2, Eye, CheckCircle, Clock } from "lucide-react";
+import { Droplets, Search, Plus, X, Trash2, Eye, CheckCircle, ShieldCheck, Clock } from "lucide-react";
 import AnimatedNumber from "../../components/AnimatedNumber";
 import { SkeletonTable } from "../../components/Skeleton";
 import { getProtectedFileUrl } from "../../services/fileService";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending", color: "bg-gray-100 text-gray-600" },
+  { value: "disetujui", label: "Disetujui", color: "bg-emerald-100 text-emerald-600" },
+  { value: "ditolak", label: "Ditolak", color: "bg-red-100 text-red-600" },
   { value: "diproses", label: "Diproses", color: "bg-blue-100 text-blue-600" },
   { value: "selesai", label: "Selesai", color: "bg-green-100 text-green-600" },
 ];
@@ -179,7 +181,7 @@ export default function AirBersihManagement() {
       )}
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`} style={{ transitionDelay: "0s" }}>
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -201,6 +203,16 @@ export default function AirBersihManagement() {
           <p className="text-xs text-gray-500 mt-1">Menunggu proses</p>
         </div>
         <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`} style={{ transitionDelay: "0.16s" }}>
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Disetujui</span>
+          </div>
+          <p className="text-3xl font-extrabold text-gray-900"><AnimatedNumber value={countByStatus("disetujui")} /></p>
+          <p className="text-xs text-gray-500 mt-1">Usulan disetujui</p>
+        </div>
+        <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`} style={{ transitionDelay: "0.24s" }}>
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-green-50 text-green-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <CheckCircle className="w-5 h-5" />

@@ -238,7 +238,7 @@ const ensureBaseSchema = async () => {
         kelurahan VARCHAR(100) NOT NULL,
         kecamatan VARCHAR(100),
         usulan_description TEXT,
-        status ENUM('pending', 'diproses', 'selesai') DEFAULT 'pending',
+        status ENUM('pending', 'disetujui', 'ditolak', 'diproses', 'selesai') DEFAULT 'pending',
         bukti_dukung_url VARCHAR(500),
         created_by INT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -353,6 +353,10 @@ const ensureBaseSchema = async () => {
     // Fix old schema: update status ENUM to match new values
     try {
       await conn.query("ALTER TABLE water_distributions MODIFY COLUMN status ENUM('selesai', 'dalam_proses', 'dibatalkan') DEFAULT 'selesai'");
+    } catch (_) {}
+
+    try {
+      await conn.query("ALTER TABLE air_bersih_proposals MODIFY COLUMN status ENUM('pending', 'disetujui', 'ditolak', 'diproses', 'selesai') DEFAULT 'pending'");
     } catch (_) {}
     await conn.query('ALTER TABLE katana_locations MODIFY COLUMN pembentukan VARCHAR(30)');
     await addColumnIfNotExists('btt_penerima', 'no_kk', 'VARCHAR(30)');

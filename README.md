@@ -159,7 +159,7 @@ Default users are not created automatically. For a fresh local database, set `SE
 - Download PDF — ekspor formulir pendataan sebagai dokumen resmi BPBD
 - **Bidang 3 — Distribusi Bantuan:**
   - Dashboard ringkasan usulan air bersih, bansos, infrastruktur
-  - Usulan Air Bersih — CRUD + status tracking (pending → diproses → selesai)
+  - Usulan Air Bersih — CRUD + status tracking (pending → disetujui/ditolak → diproses → selesai)
   - Usulan Bansos — CRUD + validasi data bencana + upload surat pengajuan + status berjenjang
   - Usulan Infrastruktur — CRUD + cek aset OPD lain + status berjenjang
   - Survey lapangan — buat jadwal survey, upload surat tugas & form survey, input hasil survey

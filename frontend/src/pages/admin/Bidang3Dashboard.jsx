@@ -6,6 +6,8 @@ import { Droplets, HandHelping, Building, CheckCircle, Clock, AlertCircle } from
 
 const STATUS_COLOR = {
   pending: "bg-gray-100 text-gray-600",
+  disetujui: "bg-emerald-100 text-emerald-600",
+  ditolak: "bg-red-100 text-red-600",
   diverifikasi: "bg-blue-100 text-blue-600",
   survey_dijadwalkan: "bg-indigo-100 text-indigo-600",
   sedang_survey: "bg-purple-100 text-purple-600",
@@ -66,7 +68,7 @@ export default function Bidang3Dashboard() {
         </div>
         <div>
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-            Bidang 3 - Distribusi Bantuan
+            Distribusi Bantuan
           </h1>
           <p className="text-gray-500 text-sm mt-0.5">
             Kelola usulan air bersih, bansos, dan infrastruktur
@@ -99,6 +101,12 @@ export default function Bidang3Dashboard() {
           <div className="flex gap-2 flex-wrap">
             <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}>
               <Clock className="w-3 h-3" /> {stats?.air_bersih?.pending || 0} Pending
+            </span>
+            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.disetujui}`}>
+              <CheckCircle className="w-3 h-3" /> {stats?.air_bersih?.disetujui || 0} Disetujui
+            </span>
+            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.ditolak}`}>
+              <AlertCircle className="w-3 h-3" /> {stats?.air_bersih?.ditolak || 0} Ditolak
             </span>
             <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.diproses}`}>
               <AlertCircle className="w-3 h-3" /> {stats?.air_bersih?.diproses || 0} Diproses
