@@ -10,6 +10,7 @@ Sistem dashboard monitoring kebencanaan untuk BPBD Kota Semarang. Memungkinkan p
 PROJECT-DASHBOARD-MONITORING-BENCANA/
 ├── backend/          # Node.js/Express REST API
 ├── frontend/         # React + Vite Dashboard
+│   └── src/pages/public/landing/  # Komponen & style landing page scroll-driven
 └── mobile/           # React Native (planned)
 ```
 
@@ -33,7 +34,7 @@ PROJECT-DASHBOARD-MONITORING-BENCANA/
 - Recharts (data visualization)
 - Leaflet (peta interaktif)
 - Lucide React (icons)
-- Framer Motion (page transitions)
+- Framer Motion (scroll-driven animations, parallax, page transitions)
 
 ---
 
@@ -115,7 +116,7 @@ Default users are not created automatically. For a fresh local database, set `SE
 ### Public (Tanpa Login)
 | URL | Deskripsi |
 |-----|-----------|
-| `/` | Landing page — hero, statistik, dokumentasi |
+| `/` | Landing page cinematic scroll-driven — hero sticky, fitur, storytelling, CTA, kontak, galeri dokumentasi |
 | `/tentang` | Halaman Tentang Kami (profil BPBD) |
 | `/lapor` | Form pelaporan bencana (max 5 foto, GPS opsional) |
 | `/lacak` | Tracking laporan dengan kode unik |
@@ -144,7 +145,14 @@ Default users are not created automatically. For a fresh local database, set `SE
 ## Fitur Utama
 
 ### Public
-- Landing page modern — hero full-bleed, section statistik (AnimatedNumber + recharts), dokumentasi galeri 3D coverflow
+- Landing page cinematic scroll-driven:
+  - Hero sticky dengan parallax background, watermark, marquee, dan scroll indicator
+  - Fitur Utama — kartu dengan parallax + reveal saat scroll
+  - Storytelling "Tanggap Darurat Terintegrasi" — pinned di desktop, langkah progresif yang reversible + clip-path reveal gambar; fallback flow di mobile
+  - CTA darurat dengan parallax watermark + section Kontak dengan reveal peta Google Maps
+  - Galeri Dokumentasi — coverflow 3D (auto-advance, drag, panah, dot) + reveal scroll
+  - Scroll progress indicator, navbar scroll-aware, dark/light mode, dukungan `prefers-reduced-motion`
+  - Aset gambar dioptimalkan ke WebP (`<picture>` + fallback JPEG)
 - Halaman Tentang Kami — profil BPBD, visi misi, nilai & komitmen
 - Laporan bencana — form dengan peta interaktif (klik/drag marker), GPS opsional, upload max 5 foto
 - Tracking status — kode unik `BPBD-2026-XXXX` + peta lokasi & galeri foto
@@ -173,6 +181,7 @@ Default users are not created automatically. For a fresh local database, set `SE
 - Histori login — info perangkat yang readable
 
 ### Highlight
+- Landing page cinematic scroll-driven — animasi reversible berbasis progress scroll (Framer Motion), aset WebP, reduced-motion & mobile fallback
 - WhatsApp Float Button — tombol chat di pojok kanan bawah (seluruh halaman)
 - Clean UI / Natural Design — styling minimalis, ikon halus (strokeWidth 1.5)
 - Animasi konsisten — page transitions (Framer Motion), stagger entrance, skeleton loading, micro-interactions
@@ -508,6 +517,7 @@ PERSONIL SURVEY LAPANGAN & ISI FORM SURVEY
 
 - [x] Landing page dengan hero section & gambar
 - [x] Landing page: section Tentang Kami, Statistik, Dokumentasi, Kontak
+- [x] Landing page cinematic scroll-driven (hero sticky, storytelling pinned, parallax, galeri coverflow, scroll progress)
 - [x] Halaman Tentang Kami (`/tentang`) — profil, visi misi, nilai BPBD
 - [x] Statistik publik dengan bar chart interaktif + breakdown per bulan
 - [x] Admin dashboard dengan charts
