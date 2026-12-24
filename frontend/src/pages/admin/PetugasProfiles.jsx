@@ -179,7 +179,10 @@ export default function PetugasProfiles() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 space-y-6"
       >
         {/* ---- Header ---- */}
-        <motion.div variants={cardVariants} className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <motion.div
+          variants={cardVariants}
+          className="flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
               <Users className="w-6 h-6" />
@@ -188,13 +191,18 @@ export default function PetugasProfiles() {
               <h1 className="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
                 Profil Petugas
               </h1>
-              <p className="text-gray-500 text-sm mt-0.5">Lihat profil semua petugas BPBD</p>
+              <p className="text-gray-500 text-sm mt-0.5">
+                Lihat profil semua petugas BPBD
+              </p>
             </div>
           </div>
         </motion.div>
 
         {/* ---- Stats ---- */}
-        <motion.div variants={cardVariants} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <motion.div
+          variants={cardVariants}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+        >
           <StatCard
             icon={Users}
             label="Total Petugas"
@@ -222,7 +230,10 @@ export default function PetugasProfiles() {
         </motion.div>
 
         {/* ---- Search & Filter ---- */}
-        <motion.div variants={cardVariants} className="flex flex-col sm:flex-row gap-3">
+        <motion.div
+          variants={cardVariants}
+          className="flex flex-col sm:flex-row gap-3"
+        >
           {/* Search */}
           <div className="relative flex-1">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -245,7 +256,9 @@ export default function PetugasProfiles() {
             >
               <Filter className="w-4 h-4" />
               {FILTER_OPTIONS.find((f) => f.value === filter)?.label}
-              <ChevronDown className={`w-4 h-4 transition-transform ${showFilter ? "rotate-180" : ""}`} />
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${showFilter ? "rotate-180" : ""}`}
+              />
             </button>
 
             <AnimatePresence>
@@ -282,7 +295,10 @@ export default function PetugasProfiles() {
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm animate-pulse">
+              <div
+                key={i}
+                className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm animate-pulse"
+              >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-14 h-14 rounded-2xl bg-gray-100" />
                   <div className="space-y-2 flex-1">
@@ -305,7 +321,9 @@ export default function PetugasProfiles() {
             <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mx-auto mb-4">
               <Users className="w-10 h-10 text-gray-300" />
             </div>
-            <p className="text-lg font-semibold text-gray-700">Tidak ada petugas ditemukan</p>
+            <p className="text-lg font-semibold text-gray-700">
+              Tidak ada petugas ditemukan
+            </p>
             <p className="text-sm text-gray-400 mt-1">
               {search || filter !== "all"
                 ? "Coba ubah kata kunci atau filter"
@@ -320,7 +338,8 @@ export default function PetugasProfiles() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             {filtered.map((p) => {
-              const statusCfg = STATUS_CONFIG[p.status] || STATUS_CONFIG.on_duty;
+              const statusCfg =
+                STATUS_CONFIG[p.status] || STATUS_CONFIG.on_duty;
               const StatusIcon = statusCfg.icon;
               const photoUrl = getPhotoUrl(p.photo_url);
               const initials = getInitials(p.name);
@@ -346,24 +365,36 @@ export default function PetugasProfiles() {
                             />
                           ) : (
                             <div className="w-full h-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
-                              <span className="text-lg font-bold text-white">{initials}</span>
+                              <span className="text-lg font-bold text-white">
+                                {initials}
+                              </span>
                             </div>
                           )}
                         </div>
                         {/* Status dot */}
-                        <div className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full border-2 border-white ${statusCfg.dot}`} />
+                        <div
+                          className={`absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full border-2 border-white ${statusCfg.dot}`}
+                        />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-gray-900 text-sm truncate">{p.name}</h3>
-                        <p className="text-xs text-gray-500 truncate">{p.email}</p>
+                        <h3 className="font-bold text-gray-900 text-sm truncate">
+                          {p.name}
+                        </h3>
+                        <p className="text-xs text-gray-500 truncate">
+                          {p.email}
+                        </p>
                       </div>
                     </div>
                   </div>
 
                   {/* Status badge */}
-                  <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${statusCfg.bg} border ${statusCfg.border} mb-3`}>
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${statusCfg.bg} border ${statusCfg.border} mb-3`}
+                  >
                     <StatusIcon className={`w-3.5 h-3.5 ${statusCfg.text}`} />
-                    <span className={`text-xs font-semibold ${statusCfg.text}`}>{statusCfg.label}</span>
+                    <span className={`text-xs font-semibold ${statusCfg.text}`}>
+                      {statusCfg.label}
+                    </span>
                   </div>
 
                   {/* Info */}
@@ -457,7 +488,9 @@ export default function PetugasProfiles() {
                 {/* Name + status */}
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">{selectedPetugas.name}</h2>
+                    <h2 className="text-xl font-bold text-gray-900">
+                      {selectedPetugas.name}
+                    </h2>
                     <ModalStatusBadge status={selectedPetugas.status} />
                   </div>
                 </div>
@@ -488,7 +521,9 @@ export default function PetugasProfiles() {
                     <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
                       <Clock className="w-4 h-4 text-gray-400" />
                     </div>
-                    <span>Bergabung {formatDate(selectedPetugas.created_at)}</span>
+                    <span>
+                      Bergabung {formatDate(selectedPetugas.created_at)}
+                    </span>
                   </div>
                 </div>
 
@@ -497,9 +532,13 @@ export default function PetugasProfiles() {
                   <div className="bg-gray-50 rounded-2xl p-4">
                     <div className="flex items-center gap-2 mb-2">
                       <FileText className="w-4 h-4 text-gray-400" />
-                      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Bio</span>
+                      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        Bio
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-700 leading-relaxed">{selectedPetugas.bio}</p>
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                      {selectedPetugas.bio}
+                    </p>
                   </div>
                 )}
 
@@ -523,11 +562,15 @@ function StatCard({ icon: Icon, label, value, gradient }) {
   return (
     <div className="bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-4">
       <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center shadow-md`}>
+        <div
+          className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center shadow-md`}
+        >
           <Icon className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{label}</p>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            {label}
+          </p>
           <p className="text-2xl font-extrabold text-gray-900">{value}</p>
         </div>
       </div>
@@ -540,7 +583,9 @@ function ModalStatusBadge({ status }) {
   const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.on_duty;
   const SIcon = cfg.icon;
   return (
-    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl ${cfg.bg} border ${cfg.border}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl ${cfg.bg} border ${cfg.border}`}
+    >
       <SIcon className={`w-3.5 h-3.5 ${cfg.text}`} />
       <span className={`text-xs font-semibold ${cfg.text}`}>{cfg.label}</span>
     </span>

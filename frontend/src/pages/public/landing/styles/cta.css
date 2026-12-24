@@ -4,7 +4,7 @@
   overflow: hidden;
   padding: 110px 0 96px;
   color: #fff;
-  border-radius: var(--ln-radius-section) var(--ln-radius-section) 0 0;
+  border-radius: var(--ln-radius-section);
   background: linear-gradient(135deg, #c2410c 0%, #9a3412 46%, #6b1f07 100%);
 }
 
@@ -139,26 +139,6 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
-.ln-cta__wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  z-index: 1;
-  line-height: 0;
-  pointer-events: none;
-}
-
-.ln-cta__wave svg {
-  display: block;
-  width: 100%;
-  height: 54px;
-}
-
-.ln-cta__wave path {
-  fill: var(--ln-ink);
-}
-
 @media (max-width: 767px) {
   .ln-cta {
     padding: 84px 0 76px;
@@ -175,9 +155,5 @@
   .ln-cta__hotline {
     width: 100%;
     max-width: 360px;
-  }
-
-  .ln-cta__wave svg {
-    height: 36px;
   }
 }

@@ -12,6 +12,7 @@ USE sistem_kebencanaan;
 -- Hapus tabel lama jika ada (urutan penting karena foreign key)
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS status_history;
+DROP TABLE IF EXISTS admin_audit_logs;
 DROP TABLE IF EXISTS surveys;
 DROP TABLE IF EXISTS infrastruktur_proposals;
 DROP TABLE IF EXISTS bansos_proposals;
@@ -378,11 +379,25 @@ CREATE TABLE status_history (
   updated_by INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
-);
+  );
 
--- ============================================================
--- SEED DATA
--- ============================================================
+  -- Tabel AUDIT LOG (aksi admin/petugas)
+  CREATE TABLE admin_audit_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    action VARCHAR(191) NOT NULL,
+    method VARCHAR(10) NOT NULL,
+    status_code INT NOT NULL,
+    ip_address VARCHAR(45),
+    user_agent VARCHAR(255),
+    details JSON,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+  );
+
+  -- ============================================================
+  -- SEED DATA
+  -- ============================================================
 
 -- 1. USERS (password semua: admin123)
 INSERT INTO users (name, email, password, role, wilayah, bio, status) VALUES

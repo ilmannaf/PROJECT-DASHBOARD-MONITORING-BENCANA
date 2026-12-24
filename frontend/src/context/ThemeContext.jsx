@@ -1,16 +1,17 @@
-import { useState, useEffect } from 'react';
-import { ThemeContext } from './ThemeContextValue';
+import { useState, useEffect } from "react";
+import { ThemeContext } from "./ThemeContextValue";
 
-const THEME_STORAGE_KEY = 'admin-dark-mode';
+const THEME_STORAGE_KEY = "admin-dark-mode";
 
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  const isDark = saved !== null
-    ? saved === 'true'
-    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark =
+    saved !== null
+      ? saved === "true"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  document.documentElement.classList.toggle('dark', isDark);
-  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  document.documentElement.classList.toggle("dark", isDark);
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
   return isDark;
 }
 
@@ -19,8 +20,8 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     localStorage.setItem(THEME_STORAGE_KEY, String(isDark));
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
   }, [isDark]);
 
   const toggleTheme = () => setIsDark((p) => !p);

@@ -346,3 +346,17 @@ CREATE TABLE status_history (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 );
+
+-- Tabel AUDIT LOG (aksi admin/petugas)
+CREATE TABLE admin_audit_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  action VARCHAR(191) NOT NULL,
+  method VARCHAR(10) NOT NULL,
+  status_code INT NOT NULL,
+  ip_address VARCHAR(45),
+  user_agent VARCHAR(255),
+  details JSON,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);

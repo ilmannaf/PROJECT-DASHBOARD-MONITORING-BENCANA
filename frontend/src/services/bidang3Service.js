@@ -1,11 +1,11 @@
-import api from './api';
+import api from "./api";
 
 const bidang3Service = {
   // ========================================
   // AIR BERSIH
   // ========================================
   getAirBersihProposals: async () => {
-    const response = await api.get('/bidang3/air-bersih');
+    const response = await api.get("/bidang3/air-bersih");
     return response.data;
   },
 
@@ -15,7 +15,7 @@ const bidang3Service = {
   },
 
   createAirBersihProposal: async (data) => {
-    const response = await api.post('/bidang3/air-bersih', data);
+    const response = await api.post("/bidang3/air-bersih", data);
     return response.data;
   },
 
@@ -33,7 +33,7 @@ const bidang3Service = {
   // BANSOS
   // ========================================
   getBansosProposals: async () => {
-    const response = await api.get('/bidang3/bansos');
+    const response = await api.get("/bidang3/bansos");
     return response.data;
   },
 
@@ -43,8 +43,8 @@ const bidang3Service = {
   },
 
   createBansosProposal: async (formData) => {
-    const response = await api.post('/bidang3/bansos', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
+    const response = await api.post("/bidang3/bansos", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
     });
     return response.data;
   },
@@ -63,7 +63,7 @@ const bidang3Service = {
   // INFRASTRUKTUR
   // ========================================
   getInfrastrukturProposals: async () => {
-    const response = await api.get('/bidang3/infrastruktur');
+    const response = await api.get("/bidang3/infrastruktur");
     return response.data;
   },
 
@@ -73,12 +73,15 @@ const bidang3Service = {
   },
 
   createInfrastrukturProposal: async (data) => {
-    const response = await api.post('/bidang3/infrastruktur', data);
+    const response = await api.post("/bidang3/infrastruktur", data);
     return response.data;
   },
 
   updateInfrastrukturStatus: async (id, data) => {
-    const response = await api.patch(`/bidang3/infrastruktur/${id}/status`, data);
+    const response = await api.patch(
+      `/bidang3/infrastruktur/${id}/status`,
+      data,
+    );
     return response.data;
   },
 
@@ -91,20 +94,20 @@ const bidang3Service = {
   // SURVEY
   // ========================================
   getSurveys: async (params = {}) => {
-    const response = await api.get('/bidang3/surveys', { params });
+    const response = await api.get("/bidang3/surveys", { params });
     return response.data;
   },
 
   createSurvey: async (formData) => {
-    const response = await api.post('/bidang3/surveys', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
+    const response = await api.post("/bidang3/surveys", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
     });
     return response.data;
   },
 
   updateSurvey: async (id, formData) => {
     const response = await api.patch(`/bidang3/surveys/${id}`, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
+      headers: { "Content-Type": "multipart/form-data" },
     });
     return response.data;
   },
@@ -113,9 +116,9 @@ const bidang3Service = {
   // STATISTIK
   // ========================================
   getBidang3Stats: async () => {
-    const response = await api.get('/bidang3/stats');
+    const response = await api.get("/bidang3/stats");
     return response.data;
-  }
+  },
 };
 
 export default bidang3Service;

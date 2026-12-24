@@ -76,7 +76,11 @@ export default function LandingNav() {
             className="ln-nav__icon"
             aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
           </button>
           <button type="button" onClick={goLogin} className="ln-nav__login">
             Login petugas
@@ -103,7 +107,10 @@ export default function LandingNav() {
             initial={reduce ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: reduce ? 0 : 0.3,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             style={{ overflow: "hidden" }}
           >
             {NAV_LINKS.map((link) => (
@@ -116,7 +123,11 @@ export default function LandingNav() {
               </button>
             ))}
             <button type="button" onClick={toggleTheme}>
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {isDark ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
               {isDark ? "Mode Terang" : "Mode Gelap"}
             </button>
             <button

@@ -1,8 +1,8 @@
-import api from './api';
+import api from "./api";
 
 const unexpectedExpenditureService = {
   getUnexpectedExpenditures: async () => {
-    const response = await api.get('/unexpected-expenditures');
+    const response = await api.get("/unexpected-expenditures");
     return response.data;
   },
 
@@ -12,14 +12,17 @@ const unexpectedExpenditureService = {
   },
 
   createUnexpectedExpenditure: async (formData) => {
-    const response = await api.post('/unexpected-expenditures', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
+    const response = await api.post("/unexpected-expenditures", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
     });
     return response.data;
   },
 
   updateUnexpectedExpenditureStatus: async (id, data) => {
-    const response = await api.patch(`/unexpected-expenditures/${id}/status`, data);
+    const response = await api.patch(
+      `/unexpected-expenditures/${id}/status`,
+      data,
+    );
     return response.data;
   },
 
@@ -29,9 +32,9 @@ const unexpectedExpenditureService = {
   },
 
   getUnexpectedExpenditureStats: async () => {
-    const response = await api.get('/unexpected-expenditures/stats');
+    const response = await api.get("/unexpected-expenditures/stats");
     return response.data;
-  }
+  },
 };
 
 export default unexpectedExpenditureService;

@@ -22,7 +22,7 @@ PROJECT-DASHBOARD-MONITORING-BENCANA/
 - Node.js + Express 5
 - MySQL (mysql2)
 - JWT Authentication + Bcrypt
-- Socket.IO (real-time)
+- Socket.IO (real-time untuk laporan: masuk, status, hapus, update)
 - Multer (file upload)
 - PDFKit (generasi dokumen PDF)
 
@@ -139,6 +139,7 @@ Default users are not created automatically. For a fresh local database, set `SE
 | `/admin/activities` | Laporan kegiatan lapangan |
 | `/admin/users` | Manajemen akun |
 | `/admin/login-history` | Histori login |
+| `/admin/audit-logs` | Audit log aksi admin/petugas |
 
 ---
 
@@ -179,6 +180,7 @@ Default users are not created automatically. For a fresh local database, set `SE
 - Papan Informasi — jadwal internal staff (CRUD + tampilan fullscreen untuk display)
 - Manajemen akun — role selection & password confirmation
 - Histori login — info perangkat yang readable
+- Audit log — jejak aksi admin/petugas (endpoint, status, IP, ringkasan body; password/NIK di-redact)
 
 ### Highlight
 - Landing page cinematic scroll-driven — animasi reversible berbasis progress scroll (Framer Motion), aset WebP, reduced-motion & mobile fallback
@@ -513,6 +515,44 @@ PERSONIL SURVEY LAPANGAN & ISI FORM SURVEY
 
 ---
 
+## Operasional, Backup & Tes
+
+### Backup database
+```bash
+cd backend
+npm run db:backup
+```
+Script membuat file terenkripsi gzip di `backups/` (tidak di-commit) dengan nama `backup-<db>-<timestamp>.sql.gz`, memuat semua tabel dalam satu snapshot konsisten, dan menghapus backup lebih tua dari 14 hari.
+
+- Atur retensi: `npm run db:backup -- --retention 30`
+- Database lain: `npm run db:backup -- --database database_lain`
+- Jadwalkan otomatis, misalnya cron harian:
+  `0 2 * * * cd /path/to/backend && npm run db:backup`
+  Pada Windows, pakai Task Scheduler dengan command `npm run db:backup` di folder `backend`.
+- Simpan backup di lokasi berbeda dari server (drive eksternal/objek storage) dan uji restore secara berkala.
+
+### Audit log
+Setiap aksi admin/petugas yang berhasil (POST/PUT/PATCH/DELETE) dicatat di `admin_audit_logs`: user, metode, endpoint, status, IP, user-agent, dan ringkasan body. Password, NIK, dan KK di-redact; file upload ditandai `[file]`. Lihat di `/admin/audit-logs`.
+
+Untuk database yang sudah berjalan, jalankan sekali:
+`backend/database/migration_admin_audit.sql`
+
+### Keamanan upload & sesi
+- Upload hanya menerima JPG/PNG/WEBP. File diproses ulang dengan image decoder (bukan hanya cek mimetype), nama file diacak, dan EXIF/GPS dibuang. HTML/SVG atau file non-gambar ditolak.
+- File publik dilayani dengan `Content-Type` gambar dan `X-Content-Type-Options: nosniff`; file privat memerlukan token admin/petugas.
+- Token JWT kedaluwarsa menghasilkan 401. Frontend menghapus session dan mengarahkan ke `/admin/login?expired=1`; ProtectedRoute juga mengecek `exp` sebelum mengizinkan akses admin.
+
+### Tes
+```bash
+cd backend
+npm install
+npm test
+```
+Tes integrasi memakai database `sistem_kebencanaan_test` dan disiapkan otomatis dari `database/setup.sql`. Cakupan: pembuatan laporan, sanitasi data publik, validasi, autentikasi/sesi kedaluwarsa, perubahan status + log audit, penolakan upload HTML bersamar, dan re-encode/upload gambar valid.
+
+### Cakupan real-time
+Socket.IO hanya mendorong update untuk laporan (`new_report`, `report_status_updated`, `report_deleted`, `report_updated`). Perubahan di Bidang 3, inventaris, kendaraan, dan modul lain belum push real-time; halaman akan menampilkan data terbaru saat dimuat atau di-refresh manual. Kalau perlu real-time untuk modul lain, tambahkan emit di controller yang sesuai dan listener di halaman terkait.
+
 ## Roadmap
 
 - [x] Landing page dengan hero section & gambar
@@ -540,7 +580,7 @@ PERSONIL SURVEY LAPANGAN & ISI FORM SURVEY
   - [x] Survey lapangan — buat jadwal, upload surat tugas & form survey
   - [x] Status berjenjang + riwayat perubahan status
 - [ ] Google OAuth login
-- [ ] Socket.IO live updates
+- [x] Socket.IO real-time untuk laporan (cakupan: laporan saja; modul lain butuh refresh)
 - [ ] Mobile app (React Native)
 
 ---

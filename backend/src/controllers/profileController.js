@@ -1,11 +1,15 @@
-const pool = require('../config/db');
-const fs = require('fs');
-const path = require('path');
+const pool = require("../config/db");
+const fs = require("fs");
+const path = require("path");
 
 const removeUploadFile = (fileUrl) => {
   if (!fileUrl) return;
   const filename = path.basename(fileUrl);
-  for (const directory of ['../../uploads', '../../uploads/public', '../../uploads/private']) {
+  for (const directory of [
+    "../../uploads",
+    "../../uploads/public",
+    "../../uploads/private",
+  ]) {
     const filePath = path.join(__dirname, directory, filename);
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
   }
@@ -15,18 +19,18 @@ const removeUploadFile = (fileUrl) => {
 exports.getMyProfile = async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at FROM users WHERE id = ?',
-      [req.user.id]
+      "SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at FROM users WHERE id = ?",
+      [req.user.id],
     );
 
     if (rows.length === 0) {
-      return res.status(404).json({ message: 'Pengguna tidak ditemukan' });
+      return res.status(404).json({ message: "Pengguna tidak ditemukan" });
     }
 
     res.json(rows[0]);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -34,11 +38,14 @@ exports.getMyProfile = async (req, res) => {
 exports.updateMyProfile = async (req, res) => {
   try {
     const { bio, status } = req.body;
-    const validStatuses = ['on_duty', 'off_duty', 'resting'];
-    const profileStatus = validStatuses.includes(status) ? status : 'on_duty';
+    const validStatuses = ["on_duty", "off_duty", "resting"];
+    const profileStatus = validStatuses.includes(status) ? status : "on_duty";
 
     // Ambil foto lama jika ada
-    const [existing] = await pool.query('SELECT photo_url FROM users WHERE id = ?', [req.user.id]);
+    const [existing] = await pool.query(
+      "SELECT photo_url FROM users WHERE id = ?",
+      [req.user.id],
+    );
     let photoUrl = existing.length > 0 ? existing[0].photo_url : null;
 
     // Handle upload foto baru
@@ -49,22 +56,22 @@ exports.updateMyProfile = async (req, res) => {
     }
 
     await pool.query(
-      'UPDATE users SET bio = ?, status = ?, photo_url = ? WHERE id = ?',
-      [bio || null, profileStatus, photoUrl, req.user.id]
+      "UPDATE users SET bio = ?, status = ?, photo_url = ? WHERE id = ?",
+      [bio || null, profileStatus, photoUrl, req.user.id],
     );
 
     const [updated] = await pool.query(
-      'SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at FROM users WHERE id = ?',
-      [req.user.id]
+      "SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at FROM users WHERE id = ?",
+      [req.user.id],
     );
 
     res.json({
-      message: 'Profil berhasil diperbarui',
+      message: "Profil berhasil diperbarui",
       user: updated[0],
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -75,13 +82,13 @@ exports.getAllPetugasProfiles = async (req, res) => {
       `SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at
        FROM users
        WHERE role = 'petugas'
-       ORDER BY id ASC`
+       ORDER BY id ASC`,
     );
 
     res.json(rows);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -94,16 +101,16 @@ exports.getPetugasProfile = async (req, res) => {
       `SELECT id, name, email, role, wilayah, bio, status, photo_url, created_at
        FROM users
        WHERE id = ? AND role = 'petugas'`,
-      [id]
+      [id],
     );
 
     if (rows.length === 0) {
-      return res.status(404).json({ message: 'Petugas tidak ditemukan' });
+      return res.status(404).json({ message: "Petugas tidak ditemukan" });
     }
 
     res.json(rows[0]);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };

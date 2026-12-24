@@ -8,8 +8,8 @@ import {
 import { getPosko } from "../../services/poskoService";
 import { isAdmin } from "../../services/authService";
 import { Package, Search, Plus, X, Trash2, Pencil } from "lucide-react";
-import AnimatedNumber from '../../components/AnimatedNumber';
-import { SkeletonTable } from '../../components/Skeleton';
+import AnimatedNumber from "../../components/AnimatedNumber";
+import { SkeletonTable } from "../../components/Skeleton";
 
 const CATEGORIES = ["logistik", "peralatan", "p3k"];
 const CONDITIONS = ["baik", "rusak", "perlu_maintenance"];
@@ -45,7 +45,10 @@ export default function InventoryManagement() {
     getItems()
       .then(setItems)
       .catch(console.error)
-      .finally(() => { setLoading(false); setTimeout(() => setShowContent(true), 80); });
+      .finally(() => {
+        setLoading(false);
+        setTimeout(() => setShowContent(true), 80);
+      });
   };
 
   useEffect(() => {
@@ -128,7 +131,8 @@ export default function InventoryManagement() {
     );
   });
 
-  const countByCondition = (c) => items.filter((i) => i.item_condition === c).length;
+  const countByCondition = (c) =>
+    items.filter((i) => i.item_condition === c).length;
 
   return (
     <div className="p-6 lg:p-8 animate-fade-in">
@@ -139,8 +143,12 @@ export default function InventoryManagement() {
               <Package className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Manajemen Inventaris</h1>
-              <p className="text-gray-500 text-sm mt-0.5">Kelola data inventaris dan logistik BPBD</p>
+              <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+                Manajemen Inventaris
+              </h1>
+              <p className="text-gray-500 text-sm mt-0.5">
+                Kelola data inventaris dan logistik BPBD
+              </p>
             </div>
           </div>
         </div>
@@ -152,7 +160,11 @@ export default function InventoryManagement() {
             }}
             className="btn btn-primary flex items-center gap-2 shadow-lg shadow-brand-500/25 px-5 py-3"
           >
-            {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+            {showForm ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Plus className="w-5 h-5" />
+            )}
             {showForm ? "Tutup Form" : "Tambah Item"}
           </button>
         )}
@@ -162,16 +174,30 @@ export default function InventoryManagement() {
         <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/60 border border-gray-100 p-8 mb-8 animate-slide-in">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white ${editingId ? 'bg-gradient-to-br from-blue-500 to-blue-700' : 'bg-gradient-to-br from-brand-500 to-brand-700'}`}>
-                {editingId ? <Pencil className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-white ${editingId ? "bg-gradient-to-br from-blue-500 to-blue-700" : "bg-gradient-to-br from-brand-500 to-brand-700"}`}
+              >
+                {editingId ? (
+                  <Pencil className="w-5 h-5" />
+                ) : (
+                  <Plus className="w-5 h-5" />
+                )}
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{editingId ? 'Edit Data Inventaris' : 'Formulir Inventaris'}</h2>
+              <h2 className="text-xl font-bold text-gray-900">
+                {editingId ? "Edit Data Inventaris" : "Formulir Inventaris"}
+              </h2>
             </div>
-            <button onClick={resetForm} className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition">
+            <button
+              onClick={resetForm}
+              className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition"
+            >
               <X className="w-5 h-5" />
             </button>
           </div>
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Nama Barang <span className="text-red-500">*</span>
@@ -186,7 +212,9 @@ export default function InventoryManagement() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Kategori</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Kategori
+              </label>
               <select
                 name="category"
                 value={form.category}
@@ -201,7 +229,9 @@ export default function InventoryManagement() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Jumlah</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Jumlah
+              </label>
               <input
                 type="number"
                 name="quantity"
@@ -211,7 +241,9 @@ export default function InventoryManagement() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Satuan</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Satuan
+              </label>
               <input
                 name="unit"
                 value={form.unit}
@@ -221,7 +253,9 @@ export default function InventoryManagement() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Posko</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Posko
+              </label>
               <select
                 name="posko_id"
                 value={form.posko_id}
@@ -237,7 +271,9 @@ export default function InventoryManagement() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Kondisi</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Kondisi
+              </label>
               <select
                 name="item_condition"
                 value={form.item_condition}
@@ -252,10 +288,17 @@ export default function InventoryManagement() {
               </select>
             </div>
             <div className="md:col-span-2 flex gap-3">
-              <button type="submit" className={`flex-1 btn py-3.5 ${editingId ? 'bg-gradient-to-r from-blue-500 to-blue-700 hover:shadow-blue-500/40 text-white' : 'btn-primary'}`}>
-                {editingId ? 'Simpan Perubahan' : 'Simpan Item'}
+              <button
+                type="submit"
+                className={`flex-1 btn py-3.5 ${editingId ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:shadow-blue-500/40 text-white" : "btn-primary"}`}
+              >
+                {editingId ? "Simpan Perubahan" : "Simpan Item"}
               </button>
-              <button type="button" onClick={resetForm} className="btn btn-secondary py-3.5 px-8">
+              <button
+                type="button"
+                onClick={resetForm}
+                className="btn btn-secondary py-3.5 px-8"
+              >
                 Batal
               </button>
             </div>
@@ -264,44 +307,78 @@ export default function InventoryManagement() {
       )}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? 'show' : ''}`} style={{ transitionDelay: '0s' }}>
+        <div
+          className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`}
+          style={{ transitionDelay: "0s" }}
+        >
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Package className="w-5 h-5" />
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Total</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              Total
+            </span>
           </div>
-          <p className="text-3xl font-extrabold text-gray-900"><AnimatedNumber value={items.length} /></p>
+          <p className="text-3xl font-extrabold text-gray-900">
+            <AnimatedNumber value={items.length} />
+          </p>
           <p className="text-xs text-gray-500 mt-1">Total item inventaris</p>
         </div>
-        <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? 'show' : ''}`} style={{ transitionDelay: '0.08s' }}>
+        <div
+          className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`}
+          style={{ transitionDelay: "0.08s" }}
+        >
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">✓</span>
+              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">
+                ✓
+              </span>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Baik</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              Baik
+            </span>
           </div>
-          <p className="text-3xl font-extrabold text-gray-900"><AnimatedNumber value={countByCondition("baik")} /></p>
+          <p className="text-3xl font-extrabold text-gray-900">
+            <AnimatedNumber value={countByCondition("baik")} />
+          </p>
           <p className="text-xs text-gray-500 mt-1">Kondisi baik</p>
         </div>
-        <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? 'show' : ''}`} style={{ transitionDelay: '0.16s' }}>
+        <div
+          className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`}
+          style={{ transitionDelay: "0.16s" }}
+        >
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">!</span>
+              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">
+                !
+              </span>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Maintenance</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              Maintenance
+            </span>
           </div>
-          <p className="text-3xl font-extrabold text-gray-900"><AnimatedNumber value={countByCondition("perlu_maintenance")} /></p>
+          <p className="text-3xl font-extrabold text-gray-900">
+            <AnimatedNumber value={countByCondition("perlu_maintenance")} />
+          </p>
           <p className="text-xs text-gray-500 mt-1">Perlu maintenance</p>
         </div>
-        <div className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? 'show' : ''}`} style={{ transitionDelay: '0.24s' }}>
+        <div
+          className={`stat-card bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-all group ${showContent ? "show" : ""}`}
+          style={{ transitionDelay: "0.24s" }}
+        >
           <div className="flex items-center justify-between mb-3">
             <div className="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">✕</span>
+              <span className="w-5 h-5 flex items-center justify-center font-bold text-sm">
+                ✕
+              </span>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Rusak</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              Rusak
+            </span>
           </div>
-          <p className="text-3xl font-extrabold text-gray-900"><AnimatedNumber value={countByCondition("rusak")} /></p>
+          <p className="text-3xl font-extrabold text-gray-900">
+            <AnimatedNumber value={countByCondition("rusak")} />
+          </p>
           <p className="text-xs text-gray-500 mt-1">Kondisi rusak</p>
         </div>
       </div>
@@ -310,7 +387,9 @@ export default function InventoryManagement() {
         <div className="p-6 border-b border-gray-100">
           <div className="flex items-center gap-2 mb-4">
             <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-            <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wider">Daftar Inventaris</h3>
+            <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wider">
+              Daftar Inventaris
+            </h3>
           </div>
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -331,23 +410,42 @@ export default function InventoryManagement() {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-gray-50/80">
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Nama Barang</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Kategori</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Jumlah</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Posko</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">Kondisi</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">Aksi</th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Nama Barang
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Kategori
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Jumlah
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Posko
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">
+                    Kondisi
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">
+                    Aksi
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {filteredItems.length > 0 ? (
                   filteredItems.map((item) => (
-                    <tr key={item.id} className="hover:bg-orange-50/40 transition-colors group">
+                    <tr
+                      key={item.id}
+                      className="hover:bg-orange-50/40 transition-colors group"
+                    >
                       <td className="py-4 px-6">
-                        <span className="font-semibold text-gray-900 text-sm">{item.name}</span>
+                        <span className="font-semibold text-gray-900 text-sm">
+                          {item.name}
+                        </span>
                       </td>
                       <td className="py-4 px-6">
-                        <span className="capitalize text-sm text-gray-700">{item.category}</span>
+                        <span className="capitalize text-sm text-gray-700">
+                          {item.category}
+                        </span>
                       </td>
                       <td className="py-4 px-6">
                         <span className="text-sm font-medium text-gray-900">
@@ -355,7 +453,9 @@ export default function InventoryManagement() {
                         </span>
                       </td>
                       <td className="py-4 px-6">
-                        <span className="text-sm text-gray-600">{item.posko_name || "-"}</span>
+                        <span className="text-sm text-gray-600">
+                          {item.posko_name || "-"}
+                        </span>
                       </td>
                       <td className="py-4 px-6 text-center">
                         <span
@@ -412,10 +512,14 @@ export default function InventoryManagement() {
                         </div>
                         <div>
                           <p className="text-lg font-semibold text-gray-700">
-                            {searchTerm ? "Tidak ada hasil" : "Belum ada data inventaris"}
+                            {searchTerm
+                              ? "Tidak ada hasil"
+                              : "Belum ada data inventaris"}
                           </p>
                           <p className="text-sm text-gray-400 mt-1">
-                            {searchTerm ? "Coba ubah kata kunci" : 'Klik "Tambah Item" untuk memulai'}
+                            {searchTerm
+                              ? "Coba ubah kata kunci"
+                              : 'Klik "Tambah Item" untuk memulai'}
                           </p>
                         </div>
                       </div>

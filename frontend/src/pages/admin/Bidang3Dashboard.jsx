@@ -2,7 +2,14 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import bidang3Service from "../../services/bidang3Service";
 import AnimatedNumber from "../../components/AnimatedNumber";
-import { Droplets, HandHelping, Building, CheckCircle, Clock, AlertCircle } from "lucide-react";
+import {
+  Droplets,
+  HandHelping,
+  Building,
+  CheckCircle,
+  Clock,
+  AlertCircle,
+} from "lucide-react";
 
 const STATUS_COLOR = {
   pending: "bg-gray-100 text-gray-600",
@@ -49,7 +56,10 @@ export default function Bidang3Dashboard() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-white rounded-3xl p-6 border border-gray-100 animate-pulse">
+            <div
+              key={i}
+              className="bg-white rounded-3xl p-6 border border-gray-100 animate-pulse"
+            >
               <div className="h-20 bg-gray-100 rounded-xl mb-4"></div>
               <div className="h-6 bg-gray-100 rounded w-32 mb-2"></div>
               <div className="h-4 bg-gray-50 rounded w-48"></div>
@@ -99,20 +109,35 @@ export default function Bidang3Dashboard() {
           </p>
           <p className="text-sm text-gray-500 mb-4">Total usulan air bersih</p>
           <div className="flex gap-2 flex-wrap">
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}>
-              <Clock className="w-3 h-3" /> {stats?.air_bersih?.pending || 0} Pending
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}
+            >
+              <Clock className="w-3 h-3" /> {stats?.air_bersih?.pending || 0}{" "}
+              Pending
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.disetujui}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.air_bersih?.disetujui || 0} Disetujui
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.disetujui}`}
+            >
+              <CheckCircle className="w-3 h-3" />{" "}
+              {stats?.air_bersih?.disetujui || 0} Disetujui
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.ditolak}`}>
-              <AlertCircle className="w-3 h-3" /> {stats?.air_bersih?.ditolak || 0} Ditolak
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.ditolak}`}
+            >
+              <AlertCircle className="w-3 h-3" />{" "}
+              {stats?.air_bersih?.ditolak || 0} Ditolak
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.diproses}`}>
-              <AlertCircle className="w-3 h-3" /> {stats?.air_bersih?.diproses || 0} Diproses
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.diproses}`}
+            >
+              <AlertCircle className="w-3 h-3" />{" "}
+              {stats?.air_bersih?.diproses || 0} Diproses
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.air_bersih?.selesai || 0} Selesai
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}
+            >
+              <CheckCircle className="w-3 h-3" />{" "}
+              {stats?.air_bersih?.selesai || 0} Selesai
             </span>
           </div>
         </Link>
@@ -138,14 +163,23 @@ export default function Bidang3Dashboard() {
           </p>
           <p className="text-sm text-gray-500 mb-4">Total usulan bansos</p>
           <div className="flex gap-2 flex-wrap">
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}>
-              <Clock className="w-3 h-3" /> {stats?.bansos?.pending || 0} Pending
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}
+            >
+              <Clock className="w-3 h-3" /> {stats?.bansos?.pending || 0}{" "}
+              Pending
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.lolos_survey}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.bansos?.lolos || 0} Lolos
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.lolos_survey}`}
+            >
+              <CheckCircle className="w-3 h-3" /> {stats?.bansos?.lolos || 0}{" "}
+              Lolos
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.bansos?.selesai || 0} Selesai
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}
+            >
+              <CheckCircle className="w-3 h-3" /> {stats?.bansos?.selesai || 0}{" "}
+              Selesai
             </span>
           </div>
         </Link>
@@ -169,16 +203,27 @@ export default function Bidang3Dashboard() {
           <p className="text-4xl font-extrabold text-gray-900 mb-1">
             <AnimatedNumber value={stats?.infrastruktur?.total || 0} />
           </p>
-          <p className="text-sm text-gray-500 mb-4">Total usulan infrastruktur</p>
+          <p className="text-sm text-gray-500 mb-4">
+            Total usulan infrastruktur
+          </p>
           <div className="flex gap-2 flex-wrap">
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}>
-              <Clock className="w-3 h-3" /> {stats?.infrastruktur?.pending || 0} Pending
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.pending}`}
+            >
+              <Clock className="w-3 h-3" /> {stats?.infrastruktur?.pending || 0}{" "}
+              Pending
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.lolos_survey}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.infrastruktur?.lolos || 0} Lolos
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.lolos_survey}`}
+            >
+              <CheckCircle className="w-3 h-3" />{" "}
+              {stats?.infrastruktur?.lolos || 0} Lolos
             </span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}>
-              <CheckCircle className="w-3 h-3" /> {stats?.infrastruktur?.selesai || 0} Selesai
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_COLOR.selesai}`}
+            >
+              <CheckCircle className="w-3 h-3" />{" "}
+              {stats?.infrastruktur?.selesai || 0} Selesai
             </span>
           </div>
         </Link>
@@ -207,7 +252,9 @@ export default function Bidang3Dashboard() {
             className="flex items-center gap-3 p-4 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 transition-colors"
           >
             <Building className="w-5 h-5 text-purple-600" />
-            <span className="font-medium text-purple-700">Kelola Infrastruktur</span>
+            <span className="font-medium text-purple-700">
+              Kelola Infrastruktur
+            </span>
           </Link>
         </div>
       </div>

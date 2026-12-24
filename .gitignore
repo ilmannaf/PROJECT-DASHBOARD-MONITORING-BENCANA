@@ -8,6 +8,9 @@ dist/
 uploads/
 **/uploads/
 
+backups/
+**/backups/
+
 # Reference repos
 LeetCodeAnimation/
 shadcnspace/

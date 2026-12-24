@@ -1,19 +1,19 @@
-import api from './api';
+import api from "./api";
 
 export const getMyProfile = async () => {
-  const { data } = await api.get('/profile/me');
+  const { data } = await api.get("/profile/me");
   return data;
 };
 
 export const updateMyProfile = async (formData) => {
-  const { data } = await api.put('/profile/me', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+  const { data } = await api.put("/profile/me", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
   });
   return data;
 };
 
 export const getAllPetugasProfiles = async () => {
-  const { data } = await api.get('/profile/petugas');
+  const { data } = await api.get("/profile/petugas");
   return data;
 };
 

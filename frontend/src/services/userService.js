@@ -1,12 +1,12 @@
-import api from './api';
+import api from "./api";
 
 export const getUsers = async () => {
-  const { data } = await api.get('/users');
+  const { data } = await api.get("/users");
   return data;
 };
 
 export const createUser = async (payload) => {
-  const { data } = await api.post('/users', payload);
+  const { data } = await api.post("/users", payload);
   return data;
 };
 

@@ -1,12 +1,12 @@
-import api from './api';
+import api from "./api";
 
 export const getInfoBoard = async () => {
-  const { data } = await api.get('/info-board');
+  const { data } = await api.get("/info-board");
   return data;
 };
 
 export const createInfoBoard = async (payload) => {
-  const { data } = await api.post('/info-board', payload);
+  const { data } = await api.post("/info-board", payload);
   return data;
 };
 

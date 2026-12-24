@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 function useCountUp(end, duration = 1400) {
   const [count, setCount] = useState(0);
@@ -26,5 +26,9 @@ function useCountUp(end, duration = 1400) {
 
 export default function AnimatedNumber({ value, duration = 1400 }) {
   const display = useCountUp(value, duration);
-  return <span className="tabular-nums">{Number(display).toLocaleString('id-ID')}</span>;
+  return (
+    <span className="tabular-nums">
+      {Number(display).toLocaleString("id-ID")}
+    </span>
+  );
 }

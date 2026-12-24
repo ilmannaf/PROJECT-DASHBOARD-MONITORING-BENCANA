@@ -1,7 +1,7 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const { serveUpload } = require('../controllers/fileController');
+const { serveUpload } = require("../controllers/fileController");
 
-router.get('/:filename', serveUpload);
+router.get("/:filename", serveUpload);
 
 module.exports = router;

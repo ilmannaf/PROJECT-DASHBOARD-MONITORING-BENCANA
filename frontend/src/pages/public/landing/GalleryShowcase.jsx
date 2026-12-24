@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
@@ -35,7 +40,7 @@ const GALERI_IMAGES = [
     alt: "Dokumentasi Kegiatan 6",
   },
   {
-    src: "/assets/BPBD KOTA SEMARANG.jpeg",
+    src: "/assets/bpbd-kota-semarang.jpeg",
     webp: null,
     alt: "BPBD Kota Semarang",
   },
@@ -202,7 +207,9 @@ export default function GalleryShowcase() {
         <motion.div
           ref={revealRef}
           className="ln-gallery__reveal"
-          style={reduce ? undefined : { clipPath: revealClip, scale: revealScale }}
+          style={
+            reduce ? undefined : { clipPath: revealClip, scale: revealScale }
+          }
         >
           <div
             ref={containerRef}

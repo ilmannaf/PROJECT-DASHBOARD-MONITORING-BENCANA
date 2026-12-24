@@ -1,11 +1,10 @@
-const http = require('http');
-const { Server } = require('socket.io');
+const http = require("http");
+const { Server } = require("socket.io");
 
-require('dotenv').config();
+require("dotenv").config();
 
-const app = require('./app');
-require('./config/db'); // Jalankan test koneksi DB
-
+const app = require("./app");
+require("./config/db"); // Jalankan test koneksi DB
 
 /* =========================================================
    SERVER
@@ -13,20 +12,18 @@ require('./config/db'); // Jalankan test koneksi DB
 
 const server = http.createServer(app);
 
-
 /* =========================================================
    SOCKET.IO CORS
    ========================================================= */
 
 const allowedOrigins = [
-  'https://sibeb-semar.vercel.app',
-  'http://localhost:5173',
+  "https://sibeb-semar.vercel.app",
+  "http://localhost:5173",
 ];
 
 const io = new Server(server, {
   cors: {
     origin: (origin, callback) => {
-
       // Request tanpa origin
       if (!origin) {
         return callback(null, true);
@@ -40,9 +37,7 @@ const io = new Server(server, {
       // Semua deployment preview Vercel
       // Contoh:
       // https://sibeb-semar-5phs9xf2d-ilmnnf.vercel.app
-      if (
-        /^https:\/\/sibeb-semar-[a-z0-9-]+\.vercel\.app$/.test(origin)
-      ) {
+      if (/^https:\/\/sibeb-semar-[a-z0-9-]+\.vercel\.app$/.test(origin)) {
         return callback(null, true);
       }
 
@@ -51,44 +46,36 @@ const io = new Server(server, {
         return callback(null, true);
       }
 
-      console.log('Socket.IO CORS BLOCKED:', origin);
+      console.log("Socket.IO CORS BLOCKED:", origin);
 
       return callback(
-        new Error(`Socket.IO CORS: origin tidak diizinkan - ${origin}`)
+        new Error(`Socket.IO CORS: origin tidak diizinkan - ${origin}`),
       );
     },
 
-    methods: [
-      'GET',
-      'POST',
-    ],
+    methods: ["GET", "POST"],
 
     credentials: true,
   },
 });
 
-
 /* =========================================================
    SOCKET.IO CONNECTION
    ========================================================= */
 
-io.on('connection', (socket) => {
+io.on("connection", (socket) => {
+  console.log("🔌 Client terhubung:", socket.id);
 
-  console.log('🔌 Client terhubung:', socket.id);
-
-  socket.on('disconnect', () => {
-    console.log('❌ Client terputus:', socket.id);
+  socket.on("disconnect", () => {
+    console.log("❌ Client terputus:", socket.id);
   });
-
 });
-
 
 /* =========================================================
    SUPAYA IO BISA DIPAKAI CONTROLLER
    ========================================================= */
 
-app.set('io', io);
-
+app.set("io", io);
 
 /* =========================================================
    PORT
@@ -96,13 +83,12 @@ app.set('io', io);
 
 const PORT = process.env.PORT || 5000;
 
-
 /* =========================================================
    START SERVER
    ========================================================= */
 
 server.listen(PORT, () => {
   console.log(`🚀 Server jalan di http://localhost:${PORT}`);
-  console.log('🌐 Socket.IO aktif');
-  console.log('🔐 CORS frontend aktif');
+  console.log("🌐 Socket.IO aktif");
+  console.log("🔐 CORS frontend aktif");
 });

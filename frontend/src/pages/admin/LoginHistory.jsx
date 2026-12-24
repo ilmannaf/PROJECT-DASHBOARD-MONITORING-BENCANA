@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
-import { getLoginHistory } from '../../services/authService';
-import { showToast } from '../../services/toastService';
-import { SkeletonPulse } from '../../components/Skeleton';
-import { CheckCircle, XCircle } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { getLoginHistory } from "../../services/authService";
+import { showToast } from "../../services/toastService";
+import { SkeletonPulse } from "../../components/Skeleton";
+import { CheckCircle, XCircle } from "lucide-react";
 
 export default function LoginHistory() {
   const [history, setHistory] = useState([]);
@@ -20,7 +20,7 @@ export default function LoginHistory() {
         setTotalPages(res.pagination.totalPages);
         setTotal(res.pagination.total);
       } catch {
-        showToast('Gagal mengambil history login', 'error');
+        showToast("Gagal mengambil history login", "error");
       } finally {
         setLoading(false);
       }
@@ -30,22 +30,28 @@ export default function LoginHistory() {
 
   const formatDateTime = (dateStr) => {
     const d = new Date(dateStr);
-    return d.toLocaleString('id-ID', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    return d.toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
     });
   };
 
   const truncateInfo = (info) => {
-    if (!info || info === '-') return '-';
-    return info.length > 60 ? info.slice(0, 60) + '...' : info;
+    if (!info || info === "-") return "-";
+    return info.length > 60 ? info.slice(0, 60) + "..." : info;
   };
 
   return (
     <div className="p-6 lg:p-8 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-1">History Login</h1>
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-1">
+            History Login
+          </h1>
           <p className="text-sm text-gray-500">Riwayat login admin</p>
         </div>
       </div>
@@ -63,27 +69,57 @@ export default function LoginHistory() {
               <table className="w-full text-sm text-left">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">#</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">User</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">Email</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">Role</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">Waktu Login</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">Status</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">IP Address</th>
-                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">Informasi</th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      #
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      User
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Email
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Role
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Waktu Login
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Status
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      IP Address
+                    </th>
+                    <th className="py-3 px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Informasi
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {history.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-sm text-gray-400">Belum ada riwayat login</td>
+                      <td
+                        colSpan={8}
+                        className="py-8 text-center text-sm text-gray-400"
+                      >
+                        Belum ada riwayat login
+                      </td>
                     </tr>
                   ) : (
                     history.map((row, idx) => (
-                      <tr key={row.id} className="hover:bg-gray-50 transition-colors">
-                        <td className="py-3 px-5 text-xs text-gray-400">{(page - 1) * 20 + idx + 1}</td>
-                        <td className="py-3 px-5 font-medium text-gray-900">{row.name || '-'}</td>
-                        <td className="py-3 px-5 text-gray-600">{row.email || '-'}</td>
+                      <tr
+                        key={row.id}
+                        className="hover:bg-gray-50 transition-colors"
+                      >
+                        <td className="py-3 px-5 text-xs text-gray-400">
+                          {(page - 1) * 20 + idx + 1}
+                        </td>
+                        <td className="py-3 px-5 font-medium text-gray-900">
+                          {row.name || "-"}
+                        </td>
+                        <td className="py-3 px-5 text-gray-600">
+                          {row.email || "-"}
+                        </td>
                         <td className="py-3 px-5">
                           <span className="capitalize text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
                             {row.role}
@@ -103,8 +139,13 @@ export default function LoginHistory() {
                             </span>
                           )}
                         </td>
-                        <td className="py-3 px-5 text-xs text-gray-500 font-mono">{row.ip_address || '-'}</td>
-                        <td className="py-3 px-5 text-xs text-gray-500 truncate" title={row.device_info}>
+                        <td className="py-3 px-5 text-xs text-gray-500 font-mono">
+                          {row.ip_address || "-"}
+                        </td>
+                        <td
+                          className="py-3 px-5 text-xs text-gray-500 truncate"
+                          title={row.device_info}
+                        >
                           {truncateInfo(row.device_info)}
                         </td>
                       </tr>
@@ -117,7 +158,9 @@ export default function LoginHistory() {
             {total > 0 && (
               <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between">
                 <p className="text-xs text-gray-400">
-                  Total <span className="font-semibold text-gray-600">{total}</span> record
+                  Total{" "}
+                  <span className="font-semibold text-gray-600">{total}</span>{" "}
+                  record
                 </p>
                 <div className="flex gap-1">
                   <button
@@ -144,8 +187,8 @@ export default function LoginHistory() {
                         onClick={() => setPage(pageNum)}
                         className={`px-3 py-1.5 text-xs rounded-lg border transition ${
                           page === pageNum
-                            ? 'bg-brand-600 text-white border-brand-600'
-                            : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                            ? "bg-brand-600 text-white border-brand-600"
+                            : "border-gray-200 text-gray-600 hover:bg-gray-50"
                         }`}
                       >
                         {pageNum}

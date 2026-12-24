@@ -63,14 +63,21 @@
   border-radius: 26px;
   border: 1px solid var(--ln-line-light);
   background: var(--ln-card);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 44px rgba(15, 23, 42, 0.06);
-  transition: transform 0.5s var(--ln-ease), box-shadow 0.5s var(--ln-ease), border-color 0.4s ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 18px 44px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.5s var(--ln-ease),
+    box-shadow 0.5s var(--ln-ease),
+    border-color 0.4s ease;
 }
 
 .ln-feature:hover .ln-feature__inner {
   transform: translateY(-8px);
   border-color: rgba(255, 111, 0, 0.35);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 30px 60px rgba(15, 23, 42, 0.12);
 }
 
 .ln-feature__glow {
@@ -82,7 +89,9 @@
   border-radius: 999px;
   background: radial-gradient(circle, rgba(255, 111, 0, 0.22), transparent 68%);
   opacity: 0.7;
-  transition: transform 0.7s var(--ln-ease), opacity 0.5s ease;
+  transition:
+    transform 0.7s var(--ln-ease),
+    opacity 0.5s ease;
 }
 
 .ln-feature:hover .ln-feature__glow {

@@ -1,26 +1,41 @@
-const pool = require('../config/db');
+const pool = require("../config/db");
 
 // CREATE - Tambah kegiatan
 exports.createActivity = async (req, res) => {
   try {
-    const { title, description, activity_date, activity_time, location } = req.body;
+    const { title, description, activity_date, activity_time, location } =
+      req.body;
 
     if (!title || !activity_date) {
-      return res.status(400).json({ message: 'Judul dan tanggal kegiatan wajib diisi' });
+      return res
+        .status(400)
+        .json({ message: "Judul dan tanggal kegiatan wajib diisi" });
     }
 
-    const documentation_url = req.file ? `/api/files/${req.file.filename}` : null;
+    const documentation_url = req.file
+      ? `/api/files/${req.file.filename}`
+      : null;
 
     const [result] = await pool.query(
       `INSERT INTO activities (title, description, activity_date, activity_time, location, documentation_url, created_by)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [title, description || null, activity_date, activity_time || null, location || null, documentation_url, req.user.id]
+      [
+        title,
+        description || null,
+        activity_date,
+        activity_time || null,
+        location || null,
+        documentation_url,
+        req.user.id,
+      ],
     );
 
-    res.status(201).json({ message: 'Kegiatan berhasil ditambahkan', id: result.insertId });
+    res
+      .status(201)
+      .json({ message: "Kegiatan berhasil ditambahkan", id: result.insertId });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -36,7 +51,7 @@ exports.getActivities = async (req, res) => {
     res.json(rows);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -44,14 +59,20 @@ exports.getActivities = async (req, res) => {
 exports.updateActivity = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, description, activity_date, activity_time, location } = req.body;
+    const { title, description, activity_date, activity_time, location } =
+      req.body;
 
-    const [existing] = await pool.query('SELECT * FROM activities WHERE id = ?', [id]);
+    const [existing] = await pool.query(
+      "SELECT * FROM activities WHERE id = ?",
+      [id],
+    );
     if (existing.length === 0) {
-      return res.status(404).json({ message: 'Kegiatan tidak ditemukan' });
+      return res.status(404).json({ message: "Kegiatan tidak ditemukan" });
     }
 
-    const documentation_url = req.file ? `/api/files/${req.file.filename}` : existing[0].documentation_url;
+    const documentation_url = req.file
+      ? `/api/files/${req.file.filename}`
+      : existing[0].documentation_url;
 
     await pool.query(
       `UPDATE activities SET
@@ -62,13 +83,21 @@ exports.updateActivity = async (req, res) => {
         location = COALESCE(?, location),
         documentation_url = ?
        WHERE id = ?`,
-      [title, description, activity_date, activity_time !== undefined ? activity_time : existing[0].activity_time, location, documentation_url, id]
+      [
+        title,
+        description,
+        activity_date,
+        activity_time !== undefined ? activity_time : existing[0].activity_time,
+        location,
+        documentation_url,
+        id,
+      ],
     );
 
-    res.json({ message: 'Kegiatan berhasil diperbarui' });
+    res.json({ message: "Kegiatan berhasil diperbarui" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -76,15 +105,17 @@ exports.updateActivity = async (req, res) => {
 exports.deleteActivity = async (req, res) => {
   try {
     const { id } = req.params;
-    const [result] = await pool.query('DELETE FROM activities WHERE id = ?', [id]);
+    const [result] = await pool.query("DELETE FROM activities WHERE id = ?", [
+      id,
+    ]);
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ message: 'Kegiatan tidak ditemukan' });
+      return res.status(404).json({ message: "Kegiatan tidak ditemukan" });
     }
 
-    res.json({ message: 'Kegiatan berhasil dihapus' });
+    res.json({ message: "Kegiatan berhasil dihapus" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };

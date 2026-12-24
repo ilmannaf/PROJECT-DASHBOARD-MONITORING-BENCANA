@@ -1,6 +1,11 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { FileText, Map, Search } from "lucide-react";
 import { EASE, scrollToSection } from "./motion";
 
@@ -50,7 +55,7 @@ export default function HeroScene({ onOpenTracking }) {
           <picture>
             <source srcSet="/assets/hero-bpbd.webp" type="image/webp" />
             <img
-              src="/assets/BPBD KOTA SEMARANG.jpeg"
+              src="/assets/bpbd-kota-semarang.jpeg"
               alt="Kantor BPBD Kota Semarang"
               fetchPriority="high"
               decoding="async"
@@ -63,7 +68,9 @@ export default function HeroScene({ onOpenTracking }) {
 
         <motion.div
           className="ln-hero__watermark"
-          style={reduce ? undefined : { x: watermarkX, opacity: watermarkOpacity }}
+          style={
+            reduce ? undefined : { x: watermarkX, opacity: watermarkOpacity }
+          }
           aria-hidden="true"
         >
           BPBD

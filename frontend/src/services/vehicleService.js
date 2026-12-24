@@ -1,12 +1,12 @@
-import api from './api';
+import api from "./api";
 
 export const getVehicles = async (filters = {}) => {
-  const { data } = await api.get('/vehicles', { params: filters });
+  const { data } = await api.get("/vehicles", { params: filters });
   return data;
 };
 
 export const createVehicle = async (payload) => {
-  const { data } = await api.post('/vehicles', payload);
+  const { data } = await api.post("/vehicles", payload);
   return data;
 };
 

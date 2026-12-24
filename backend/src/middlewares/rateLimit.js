@@ -1,11 +1,11 @@
-const rateLimit = require('express-rate-limit');
+const rateLimit = require("express-rate-limit");
 
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: 'Terlalu banyak permintaan, coba lagi nanti' },
+  message: { message: "Terlalu banyak permintaan, coba lagi nanti" },
 });
 
 const reportLimiter = rateLimit({
@@ -13,7 +13,9 @@ const reportLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: 'Terlalu banyak laporan terkirim, silakan coba lagi nanti' },
+  message: {
+    message: "Terlalu banyak laporan terkirim, silakan coba lagi nanti",
+  },
 });
 
 const authLimiter = rateLimit({
@@ -21,7 +23,9 @@ const authLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: 'Terlalu banyak percobaan login, coba lagi dalam 15 menit' },
+  message: {
+    message: "Terlalu banyak percobaan login, coba lagi dalam 15 menit",
+  },
 });
 
 const trackingLimiter = rateLimit({
@@ -29,7 +33,7 @@ const trackingLimiter = rateLimit({
   max: 30,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: 'Terlalu banyak permintaan pelacakan, coba lagi nanti' },
+  message: { message: "Terlalu banyak permintaan pelacakan, coba lagi nanti" },
 });
 
 module.exports = { apiLimiter, reportLimiter, authLimiter, trackingLimiter };

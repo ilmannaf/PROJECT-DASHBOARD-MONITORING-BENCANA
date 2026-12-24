@@ -1,5 +1,12 @@
 import { useState, useRef, useEffect } from "react";
-import { MapContainer, TileLayer, Marker, Popup, Polygon, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  Polygon,
+  useMap,
+} from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Droplets, MapPin } from "lucide-react";
@@ -24,7 +31,7 @@ const SEMARANG_RING = semarangGeojson.features[0].geometry.coordinates[0];
 const SEMARANG_LATLNG = SEMARANG_RING.map(([lng, lat]) => [lat, lng]);
 
 const SEMARANG_BOUNDS = L.latLngBounds(
-  SEMARANG_LATLNG.map(([lat, lng]) => [lat, lng])
+  SEMARANG_LATLNG.map(([lat, lng]) => [lat, lng]),
 );
 
 const MARKER_COLOR = "#22c55e";
@@ -85,18 +92,29 @@ export default function WaterDistributionMap({ items, onItemClick }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="flex flex-1 overflow-hidden" style={{ height: "100%", width: "100%" }}>
+    <div
+      ref={containerRef}
+      className="flex flex-1 overflow-hidden"
+      style={{ height: "100%", width: "100%" }}
+    >
       {/* Sidebar */}
-      <div className={`bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ${sidebarOpen ? "w-72" : "w-12"}`}>
+      <div
+        className={`bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ${sidebarOpen ? "w-72" : "w-12"}`}
+      >
         <div className="p-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
             {sidebarOpen && (
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-cyan-600" />
-                <span className="font-bold text-gray-900 text-sm">Lokasi Distribusi</span>
+                <span className="font-bold text-gray-900 text-sm">
+                  Lokasi Distribusi
+                </span>
               </div>
             )}
-            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1 rounded hover:bg-gray-100 transition">
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-1 rounded hover:bg-gray-100 transition"
+            >
               <MapPin className="w-4 h-4 text-gray-500" />
             </button>
           </div>
@@ -114,11 +132,20 @@ export default function WaterDistributionMap({ items, onItemClick }) {
                     className="w-full text-left p-3 rounded-lg hover:bg-cyan-50 transition group"
                   >
                     <div className="flex items-start gap-2">
-                      <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: MARKER_COLOR }} />
+                      <div
+                        className="w-2 h-2 rounded-full mt-1.5 shrink-0"
+                        style={{ backgroundColor: MARKER_COLOR }}
+                      />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-gray-900 truncate">{item.kelurahan}</p>
-                        <p className="text-[10px] text-gray-500">{item.kecamatan || "-"}</p>
-                        <span className="text-[9px] text-gray-400 mt-1 block">{item.amount_liters || "-"}L</span>
+                        <p className="text-xs font-semibold text-gray-900 truncate">
+                          {item.kelurahan}
+                        </p>
+                        <p className="text-[10px] text-gray-500">
+                          {item.kecamatan || "-"}
+                        </p>
+                        <span className="text-[9px] text-gray-400 mt-1 block">
+                          {item.amount_liters || "-"}L
+                        </span>
                       </div>
                     </div>
                   </button>
@@ -162,27 +189,44 @@ export default function WaterDistributionMap({ items, onItemClick }) {
           {/* Semarang Boundary */}
           <Polygon
             positions={SEMARANG_LATLNG}
-            path={{ color: "#0ea5e9", weight: 2, dashArray: "8, 4", fillColor: "#0ea5e9", fillOpacity: 0.05 }}
+            path={{
+              color: "#0ea5e9",
+              weight: 2,
+              dashArray: "8, 4",
+              fillColor: "#0ea5e9",
+              fillOpacity: 0.05,
+            }}
           />
 
           {/* Distribution Markers */}
           {items.map((item) => (
             <Marker
               key={item.id}
-              position={[parseFloat(item.latitude) || SEMARANG_CENTER[0], parseFloat(item.longitude) || SEMARANG_CENTER[1]]}
+              position={[
+                parseFloat(item.latitude) || SEMARANG_CENTER[0],
+                parseFloat(item.longitude) || SEMARANG_CENTER[1],
+              ]}
               icon={createDistributionIcon()}
               eventHandlers={{ click: () => onItemClick?.(item) }}
             >
               <Popup maxWidth={250} minWidth={180}>
                 <div className="text-sm">
-                  <div className="font-bold text-gray-900 mb-1">{item.kelurahan}</div>
-                  <div className="text-gray-500 text-xs mb-2">{item.kecamatan || "-"}</div>
+                  <div className="font-bold text-gray-900 mb-1">
+                    {item.kelurahan}
+                  </div>
+                  <div className="text-gray-500 text-xs mb-2">
+                    {item.kecamatan || "-"}
+                  </div>
                   <div className="flex items-center gap-2 mb-1">
                     <Droplets className="w-3 h-3 text-cyan-600" />
-                    <span className="text-xs">{item.amount_liters || "-"} Liter</span>
+                    <span className="text-xs">
+                      {item.amount_liters || "-"} Liter
+                    </span>
                   </div>
                   {item.location_address && (
-                    <p className="text-[10px] text-gray-400 mt-2">{item.location_address}</p>
+                    <p className="text-[10px] text-gray-400 mt-2">
+                      {item.location_address}
+                    </p>
                   )}
                 </div>
               </Popup>

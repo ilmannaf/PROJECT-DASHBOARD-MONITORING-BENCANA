@@ -35,8 +35,19 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(to top, rgba(5, 8, 12, 0.94) 0%, rgba(5, 8, 12, 0.58) 34%, rgba(5, 8, 12, 0.18) 62%, rgba(5, 8, 12, 0.42) 100%),
-    linear-gradient(100deg, rgba(5, 8, 12, 0.72) 0%, rgba(5, 8, 12, 0.2) 55%, transparent 100%);
+    linear-gradient(
+      to top,
+      rgba(5, 8, 12, 0.94) 0%,
+      rgba(5, 8, 12, 0.58) 34%,
+      rgba(5, 8, 12, 0.18) 62%,
+      rgba(5, 8, 12, 0.42) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(5, 8, 12, 0.72) 0%,
+      rgba(5, 8, 12, 0.2) 55%,
+      transparent 100%
+    );
 }
 
 .ln-hero__grain {
@@ -45,23 +56,38 @@
   z-index: -1;
   pointer-events: none;
   opacity: 0.5;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, transparent, black 40%, black 80%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 40%, black 80%, transparent);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 40%,
+    black 80%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 40%,
+    black 80%,
+    transparent
+  );
 }
 
 .ln-hero__watermark {
   position: absolute;
   top: 12%;
-  right: -2%;
+  right: clamp(12px, 3vw, 40px);
   z-index: -1;
-  font-size: clamp(150px, 30vw, 460px);
+  font-size: clamp(120px, 28vw, 420px);
   font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 0.8;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
@@ -181,8 +207,13 @@
 }
 
 @keyframes ln-cue-drop {
-  0% { transform: translateY(-110%); }
-  60%, 100% { transform: translateY(240%); }
+  0% {
+    transform: translateY(-110%);
+  }
+  60%,
+  100% {
+    transform: translateY(240%);
+  }
 }
 
 .ln-ribbon {
@@ -233,8 +264,12 @@
 }
 
 @keyframes ln-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 900px) {
@@ -262,7 +297,7 @@
 
   .ln-hero__watermark {
     top: 16%;
-    right: -8%;
+    right: clamp(12px, 3vw, 24px);
   }
 }
 

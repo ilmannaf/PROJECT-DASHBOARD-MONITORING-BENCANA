@@ -1,19 +1,19 @@
-import api from './api';
+import api from "./api";
 
 export const submitReport = async (formData) => {
-  const { data } = await api.post('/reports', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+  const { data } = await api.post("/reports", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
   });
   return data;
 };
 
 export const getReports = async (filters = {}) => {
-  const { data } = await api.get('/reports', { params: filters });
+  const { data } = await api.get("/reports", { params: filters });
   return data;
 };
 
 export const getReportStats = async () => {
-  const { data } = await api.get('/reports/stats');
+  const { data } = await api.get("/reports/stats");
   return data;
 };
 
@@ -28,7 +28,7 @@ export const updateReportStatus = async (id, payload) => {
 };
 
 export const getMyReports = async () => {
-  const { data } = await api.get('/reports/my-reports');
+  const { data } = await api.get("/reports/my-reports");
   return data;
 };
 
@@ -38,11 +38,14 @@ export const deleteReport = async (id) => {
 };
 
 export const exportReportsExcel = async (filters = {}) => {
-  const res = await api.get('/reports/export', { params: filters, responseType: 'blob' });
+  const res = await api.get("/reports/export", {
+    params: filters,
+    responseType: "blob",
+  });
   const url = window.URL.createObjectURL(new Blob([res.data]));
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = url;
-  link.download = 'laporan-bencana.xlsx';
+  link.download = "laporan-bencana.xlsx";
   link.click();
   window.URL.revokeObjectURL(url);
 };
@@ -53,6 +56,6 @@ export const updateReportData = async (id, payload) => {
 };
 
 export const createAdminReport = async (payload) => {
-  const { data } = await api.post('/reports/admin', payload);
+  const { data } = await api.post("/reports/admin", payload);
   return data;
 };

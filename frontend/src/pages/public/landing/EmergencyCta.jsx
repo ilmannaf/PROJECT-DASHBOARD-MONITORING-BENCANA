@@ -1,6 +1,11 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { FileText, Map, Phone, Zap } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
@@ -15,11 +20,7 @@ export default function EmergencyCta() {
   const watermarkY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="ln-cta"
-      aria-labelledby="ln-cta-title"
-    >
+    <section ref={sectionRef} className="ln-cta" aria-labelledby="ln-cta-title">
       <div className="ln-cta__pattern" aria-hidden="true" />
       <motion.div
         className="ln-cta__watermark-wrap"
@@ -78,16 +79,6 @@ export default function EmergencyCta() {
         </ScrollReveal>
       </div>
 
-      <div className="ln-cta__wave" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 100"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-        >
-          <path d="M0 50C240 100 480 0 720 50C960 100 1200 0 1440 50V100H0V50Z" />
-        </svg>
-      </div>
     </section>
   );
 }

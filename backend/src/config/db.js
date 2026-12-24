@@ -1,9 +1,9 @@
-const mysql = require('mysql2/promise');
-const bcrypt = require('bcrypt');
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-require('dotenv').config();
+const mysql = require("mysql2/promise");
+const bcrypt = require("bcrypt");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+require("dotenv").config({ override: false });
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -304,17 +304,30 @@ const ensureBaseSchema = async () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
       `CREATE TABLE IF NOT EXISTS status_history (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        proposal_type ENUM('bansos', 'infrastruktur', 'air_bersih', 'water_distribution') NOT NULL,
-        proposal_id INT NOT NULL,
-        status_from VARCHAR(50),
-        status_to VARCHAR(50) NOT NULL,
-        note TEXT,
-        bukti_dukung_url VARCHAR(500),
-        updated_by INT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+              id INT AUTO_INCREMENT PRIMARY KEY,
+              proposal_type ENUM('bansos', 'infrastruktur', 'air_bersih', 'water_distribution') NOT NULL,
+              proposal_id INT NOT NULL,
+              status_from VARCHAR(50),
+              status_to VARCHAR(50) NOT NULL,
+              note TEXT,
+              bukti_dukung_url VARCHAR(500),
+              updated_by INT,
+              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+              FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+
+      `CREATE TABLE IF NOT EXISTS admin_audit_logs (
+              id INT AUTO_INCREMENT PRIMARY KEY,
+              user_id INT,
+              action VARCHAR(191) NOT NULL,
+              method VARCHAR(10) NOT NULL,
+              status_code INT NOT NULL,
+              ip_address VARCHAR(45),
+              user_agent VARCHAR(255),
+              details JSON,
+              created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+              FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
     ];
 
     for (const sql of statements) {
@@ -323,57 +336,121 @@ const ensureBaseSchema = async () => {
 
     // Tambah kolom profil ke tabel users jika belum ada
     const addColumnIfNotExists = async (table, column, definition) => {
-      const [cols] = await conn.query(`SHOW COLUMNS FROM ${table} LIKE ?`, [column]);
+      const [cols] = await conn.query(`SHOW COLUMNS FROM ${table} LIKE ?`, [
+        column,
+      ]);
       if (cols.length === 0) {
-        await conn.query(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+        await conn.query(
+          `ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`,
+        );
       }
     };
 
-    await addColumnIfNotExists('users', 'bio', 'TEXT');
-    await addColumnIfNotExists('users', 'status', "ENUM('on_duty','off_duty','resting') DEFAULT 'on_duty'");
-    await addColumnIfNotExists('users', 'photo_url', 'VARCHAR(255)');
-    await addColumnIfNotExists('water_distributions', 'distribution_date', "DATE NOT NULL DEFAULT '1970-01-01'");
-    await addColumnIfNotExists('water_distributions', 'location_address', "VARCHAR(255) NOT NULL DEFAULT ''");
-    await addColumnIfNotExists('water_distributions', 'latitude', 'DECIMAL(10, 6)');
-    await addColumnIfNotExists('water_distributions', 'longitude', 'DECIMAL(11, 6)');
-    await addColumnIfNotExists('water_distributions', 'amount_liters', 'INT NOT NULL DEFAULT 0');
-    await addColumnIfNotExists('water_distributions', 'total_supply', 'INT NOT NULL DEFAULT 0');
-    await addColumnIfNotExists('water_distributions', 'tank_truck_count', 'INT NOT NULL DEFAULT 1');
-    await addColumnIfNotExists('water_distributions', 'documentation_photo', 'VARCHAR(255)');
-    await addColumnIfNotExists('water_distributions', 'notes', 'TEXT');
+    await addColumnIfNotExists("users", "bio", "TEXT");
+    await addColumnIfNotExists(
+      "users",
+      "status",
+      "ENUM('on_duty','off_duty','resting') DEFAULT 'on_duty'",
+    );
+    await addColumnIfNotExists("users", "photo_url", "VARCHAR(255)");
+    await addColumnIfNotExists(
+      "water_distributions",
+      "distribution_date",
+      "DATE NOT NULL DEFAULT '1970-01-01'",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "location_address",
+      "VARCHAR(255) NOT NULL DEFAULT ''",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "latitude",
+      "DECIMAL(10, 6)",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "longitude",
+      "DECIMAL(11, 6)",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "amount_liters",
+      "INT NOT NULL DEFAULT 0",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "total_supply",
+      "INT NOT NULL DEFAULT 0",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "tank_truck_count",
+      "INT NOT NULL DEFAULT 1",
+    );
+    await addColumnIfNotExists(
+      "water_distributions",
+      "documentation_photo",
+      "VARCHAR(255)",
+    );
+    await addColumnIfNotExists("water_distributions", "notes", "TEXT");
 
     // Fix old schema: make disaster_record_id nullable if it exists (old migration had NOT NULL)
     try {
-      const [distCols] = await conn.query("SHOW COLUMNS FROM water_distributions LIKE 'disaster_record_id'");
+      const [distCols] = await conn.query(
+        "SHOW COLUMNS FROM water_distributions LIKE 'disaster_record_id'",
+      );
       if (distCols.length > 0) {
-        await conn.query('ALTER TABLE water_distributions MODIFY COLUMN disaster_record_id INT NULL');
+        await conn.query(
+          "ALTER TABLE water_distributions MODIFY COLUMN disaster_record_id INT NULL",
+        );
       }
     } catch (_) {}
 
     // Fix old schema: update status ENUM to match new values
     try {
-      await conn.query("ALTER TABLE water_distributions MODIFY COLUMN status ENUM('selesai', 'dalam_proses', 'dibatalkan') DEFAULT 'selesai'");
+      await conn.query(
+        "ALTER TABLE water_distributions MODIFY COLUMN status ENUM('selesai', 'dalam_proses', 'dibatalkan') DEFAULT 'selesai'",
+      );
     } catch (_) {}
 
     try {
-      await conn.query("ALTER TABLE air_bersih_proposals MODIFY COLUMN status ENUM('pending', 'disetujui', 'ditolak', 'diproses', 'selesai') DEFAULT 'pending'");
+      await conn.query(
+        "ALTER TABLE air_bersih_proposals MODIFY COLUMN status ENUM('pending', 'disetujui', 'ditolak', 'diproses', 'selesai') DEFAULT 'pending'",
+      );
     } catch (_) {}
-    await conn.query('ALTER TABLE katana_locations MODIFY COLUMN pembentukan VARCHAR(30)');
-    await addColumnIfNotExists('btt_penerima', 'no_kk', 'VARCHAR(30)');
-    await addColumnIfNotExists('btt_penerima', 'nik', 'VARCHAR(30)');
-    await addColumnIfNotExists('btt_penerima', 'kategori_kerusakan', 'TEXT');
-    await addColumnIfNotExists('btt_penerima', 'status_pendanaan', "ENUM('belum_cair','cair','tidak_cair') NOT NULL DEFAULT 'belum_cair'");
-    await addColumnIfNotExists('btt_penerima', 'tanggal_pencairan', 'DATE');
-    await addColumnIfNotExists('btt_penerima', 'kelurahan', 'VARCHAR(100)');
-    await addColumnIfNotExists('btt_penerima', 'kecamatan', 'VARCHAR(100)');
-    await conn.query("ALTER TABLE btt_penerima MODIFY COLUMN status_pendanaan ENUM('belum_cair','cair','tidak_cair') NOT NULL DEFAULT 'belum_cair'");
+    await conn.query(
+      "ALTER TABLE katana_locations MODIFY COLUMN pembentukan VARCHAR(30)",
+    );
+    await addColumnIfNotExists("btt_penerima", "no_kk", "VARCHAR(30)");
+    await addColumnIfNotExists("btt_penerima", "nik", "VARCHAR(30)");
+    await addColumnIfNotExists("btt_penerima", "kategori_kerusakan", "TEXT");
+    await addColumnIfNotExists(
+      "btt_penerima",
+      "status_pendanaan",
+      "ENUM('belum_cair','cair','tidak_cair') NOT NULL DEFAULT 'belum_cair'",
+    );
+    await addColumnIfNotExists("btt_penerima", "tanggal_pencairan", "DATE");
+    await addColumnIfNotExists("btt_penerima", "kelurahan", "VARCHAR(100)");
+    await addColumnIfNotExists("btt_penerima", "kecamatan", "VARCHAR(100)");
+    await conn.query(
+      "ALTER TABLE btt_penerima MODIFY COLUMN status_pendanaan ENUM('belum_cair','cair','tidak_cair') NOT NULL DEFAULT 'belum_cair'",
+    );
 
     try {
-      await addColumnIfNotExists('bansos_proposals', 'bukti_dukung_url', 'VARCHAR(500)');
+      await addColumnIfNotExists(
+        "bansos_proposals",
+        "bukti_dukung_url",
+        "VARCHAR(500)",
+      );
     } catch (_) {}
 
     try {
-      await addColumnIfNotExists('infrastruktur_proposals', 'bukti_dukung_url', 'VARCHAR(500)');
+      await addColumnIfNotExists(
+        "infrastruktur_proposals",
+        "bukti_dukung_url",
+        "VARCHAR(500)",
+      );
     } catch (_) {}
   } finally {
     conn.release();
@@ -381,11 +458,16 @@ const ensureBaseSchema = async () => {
 };
 
 const readLegacyData = (fileName, exportName) => {
-  const filePath = path.resolve(__dirname, '../../../frontend/src/data', fileName);
+  const filePath = path.resolve(
+    __dirname,
+    "../../../frontend/src/data",
+    fileName,
+  );
   if (!fs.existsSync(filePath)) return [];
 
-  const source = fs.readFileSync(filePath, 'utf8')
-    .replace(`export const ${exportName} =`, 'globalThis.locationData =')
+  const source = fs
+    .readFileSync(filePath, "utf8")
+    .replace(`export const ${exportName} =`, "globalThis.locationData =")
     .replace(/pembentukan:\s*(\d{4}&\d{4})/g, 'pembentukan: "$1"');
   const context = {};
   vm.runInNewContext(source, context, { filename: filePath });
@@ -395,31 +477,54 @@ const readLegacyData = (fileName, exportName) => {
 const ensureDefaultLocations = async () => {
   const conn = await pool.getConnection();
   try {
-    const [[admin]] = await conn.query("SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1");
+    const [[admin]] = await conn.query(
+      "SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1",
+    );
     if (!admin) return;
 
-    const [[smabCount]] = await conn.query('SELECT COUNT(*) AS total FROM smab_locations');
+    const [[smabCount]] = await conn.query(
+      "SELECT COUNT(*) AS total FROM smab_locations",
+    );
     if (smabCount.total === 0) {
-      const smabData = readLegacyData('smabData.js', 'smabData');
+      const smabData = readLegacyData("smabData.js", "smabData");
       for (const location of smabData) {
         await conn.query(
           `INSERT INTO smab_locations
            (nama_sekolah, kecamatan, ancaman_bencana, tahun_pembentukan, latitude, longitude, created_by)
            VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [location.nama_sekolah, location.kecamatan, location.ancaman_bencana || null, location.tahun_pembentukan || null, location.latitude, location.longitude, admin.id],
+          [
+            location.nama_sekolah,
+            location.kecamatan,
+            location.ancaman_bencana || null,
+            location.tahun_pembentukan || null,
+            location.latitude,
+            location.longitude,
+            admin.id,
+          ],
         );
       }
     }
 
-    const [[katanaCount]] = await conn.query('SELECT COUNT(*) AS total FROM katana_locations');
+    const [[katanaCount]] = await conn.query(
+      "SELECT COUNT(*) AS total FROM katana_locations",
+    );
     if (katanaCount.total === 0) {
-      const katanaData = readLegacyData('katanaData.js', 'katanaData');
+      const katanaData = readLegacyData("katanaData.js", "katanaData");
       for (const location of katanaData) {
         await conn.query(
           `INSERT INTO katana_locations
            (kelurahan, kecamatan, pembentukan, ancaman_bencana, sumber_dana, latitude, longitude, created_by)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-          [location.kelurahan, location.kecamatan, location.pembentukan || null, location.ancaman_bencana || null, location.sumber_dana || null, location.latitude, location.longitude, admin.id],
+          [
+            location.kelurahan,
+            location.kecamatan,
+            location.pembentukan || null,
+            location.ancaman_bencana || null,
+            location.sumber_dana || null,
+            location.latitude,
+            location.longitude,
+            admin.id,
+          ],
         );
       }
     }
@@ -429,7 +534,7 @@ const ensureDefaultLocations = async () => {
 };
 
 const ensureDefaultUsers = async () => {
-  if (process.env.SEED_DEFAULT_USERS !== 'true') return;
+  if (process.env.SEED_DEFAULT_USERS !== "true") return;
 
   const adminEmail = process.env.SEED_ADMIN_EMAIL;
   const adminPassword = process.env.SEED_ADMIN_PASSWORD;
@@ -437,7 +542,9 @@ const ensureDefaultUsers = async () => {
   const petugasPassword = process.env.SEED_PETUGAS_PASSWORD;
 
   if (!adminEmail || !adminPassword || !petugasEmail || !petugasPassword) {
-    throw new Error('SEED_DEFAULT_USERS membutuhkan email dan password seed yang lengkap');
+    throw new Error(
+      "SEED_DEFAULT_USERS membutuhkan email dan password seed yang lengkap",
+    );
   }
 
   const conn = await pool.getConnection();
@@ -451,8 +558,14 @@ const ensureDefaultUsers = async () => {
               (?, ?, ?, 'petugas', ?)
       `,
       [
-        'Admin BPBD', adminEmail, adminPasswordHash, 'Semarang',
-        'Petugas BPBD', petugasEmail, petugasPasswordHash, 'Semarang',
+        "Admin BPBD",
+        adminEmail,
+        adminPasswordHash,
+        "Semarang",
+        "Petugas BPBD",
+        petugasEmail,
+        petugasPasswordHash,
+        "Semarang",
       ],
     );
   } finally {
@@ -464,15 +577,15 @@ const ensureDefaultUsers = async () => {
 (async () => {
   try {
     const conn = await pool.getConnection();
-    console.log('Database terkoneksi:', process.env.DB_NAME);
+    console.log("Database terkoneksi:", process.env.DB_NAME);
     conn.release();
 
     await ensureBaseSchema();
     await ensureDefaultUsers();
     await ensureDefaultLocations();
-    console.log('Database bootstrap selesai');
+    console.log("Database bootstrap selesai");
   } catch (err) {
-    console.error('Gagal konek database:', err.message);
+    console.error("Gagal konek database:", err.message);
   }
 })();
 

@@ -1,15 +1,24 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import api from '../../services/api';
-import { getReportStats } from '../../services/reportService';
-import { getSocket } from '../../services/socket';
-import { showToast } from '../../services/toastService';
-import AnimatedNumber from '../../components/AnimatedNumber';
-import { SkeletonStatCards, SkeletonPulse } from '../../components/Skeleton';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../../services/api";
+import { getReportStats } from "../../services/reportService";
+import { getSocket } from "../../services/socket";
+import { showToast } from "../../services/toastService";
+import AnimatedNumber from "../../components/AnimatedNumber";
+import { SkeletonStatCards, SkeletonPulse } from "../../components/Skeleton";
 import {
-  PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend,
-} from 'recharts';
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Legend,
+} from "recharts";
 import {
   FileText,
   AlertTriangle,
@@ -18,28 +27,27 @@ import {
   MapPin,
   Users,
   TrendingUp,
-} from 'lucide-react';
+} from "lucide-react";
 
 const STATUS_LABELS = {
-  baru: 'Baru',
-  diverifikasi: 'Diverifikasi',
-  ditindaklanjuti: 'Ditindaklanjuti',
-  selesai: 'Selesai',
+  baru: "Baru",
+  diverifikasi: "Diverifikasi",
+  ditindaklanjuti: "Ditindaklanjuti",
+  selesai: "Selesai",
 };
 
 const STATUS_COLORS = {
-  baru: '#dc3545',
-  diverifikasi: '#ffc107',
-  ditindaklanjuti: '#0d6efd',
-  selesai: '#198754',
+  baru: "#dc3545",
+  diverifikasi: "#ffc107",
+  ditindaklanjuti: "#0d6efd",
+  selesai: "#198754",
 };
 
-
 const STATUS_TEXT_BG = {
-  baru: 'text-bg-danger',
-  diverifikasi: 'text-bg-warning',
-  ditindaklanjuti: 'text-bg-primary',
-  selesai: 'text-bg-success',
+  baru: "text-bg-danger",
+  diverifikasi: "text-bg-warning",
+  ditindaklanjuti: "text-bg-primary",
+  selesai: "text-bg-success",
 };
 
 export default function Dashboard() {
@@ -55,8 +63,13 @@ export default function Dashboard() {
   useEffect(() => {
     const load = () => {
       Promise.all([
-        getReportStats().catch(() => ({ total: 0, byStatus: {}, byType: [], recent: [] })),
-        api.get('/disaster-records').catch(() => ({ data: [] })),
+        getReportStats().catch(() => ({
+          total: 0,
+          byStatus: {},
+          byType: [],
+          recent: [],
+        })),
+        api.get("/disaster-records").catch(() => ({ data: [] })),
       ])
         .then(([stats, res2]) => {
           setTotal(stats.total);
@@ -65,7 +78,7 @@ export default function Dashboard() {
           setRecent(stats.recent);
           setDisasterRecords(res2.data);
         })
-        .catch((err) => console.error('Gagal ambil data:', err))
+        .catch((err) => console.error("Gagal ambil data:", err))
         .finally(() => {
           setLoading(false);
           setTimeout(() => setShowContent(true), 80);
@@ -75,18 +88,21 @@ export default function Dashboard() {
 
     const socket = getSocket();
     const onNewReport = (data) => {
-      showToast(`Laporan baru: ${data.disaster_type} di ${data.address || '-'}`, 'info');
+      showToast(
+        `Laporan baru: ${data.disaster_type} di ${data.address || "-"}`,
+        "info",
+      );
       load();
     };
     const onStatusUpdate = (data) => {
-      showToast(`Laporan ${data.tracking_code} → ${data.status}`, 'info');
+      showToast(`Laporan ${data.tracking_code} → ${data.status}`, "info");
       load();
     };
-    socket.on('new_report', onNewReport);
-    socket.on('report_status_updated', onStatusUpdate);
+    socket.on("new_report", onNewReport);
+    socket.on("report_status_updated", onStatusUpdate);
     return () => {
-      socket.off('new_report', onNewReport);
-      socket.off('report_status_updated', onStatusUpdate);
+      socket.off("new_report", onNewReport);
+      socket.off("report_status_updated", onStatusUpdate);
     };
   }, []);
 
@@ -95,36 +111,36 @@ export default function Dashboard() {
   // AdminLTE v3 small-box stat cards
   const statCards = [
     {
-      label: 'Total Laporan',
+      label: "Total Laporan",
       value: total,
       icon: FileText,
-      bgClass: 'bg-primary',
-      onClick: () => navigate('/admin/reports'),
-      footerText: 'Lihat semua',
+      bgClass: "bg-primary",
+      onClick: () => navigate("/admin/reports"),
+      footerText: "Lihat semua",
     },
     {
-      label: 'Laporan Baru',
-      value: countByStatus('baru'),
+      label: "Laporan Baru",
+      value: countByStatus("baru"),
       icon: AlertTriangle,
-      bgClass: 'bg-danger',
-      onClick: () => navigate('/admin/reports'),
-      footerText: 'Verifikasi sekarang',
+      bgClass: "bg-danger",
+      onClick: () => navigate("/admin/reports"),
+      footerText: "Verifikasi sekarang",
     },
     {
-      label: 'Ditindaklanjuti',
-      value: countByStatus('ditindaklanjuti'),
+      label: "Ditindaklanjuti",
+      value: countByStatus("ditindaklanjuti"),
       icon: Clock,
-      bgClass: 'bg-warning',
-      onClick: () => navigate('/admin/reports'),
-      footerText: 'Lihat detail',
+      bgClass: "bg-warning",
+      onClick: () => navigate("/admin/reports"),
+      footerText: "Lihat detail",
     },
     {
-      label: 'Selesai',
-      value: countByStatus('selesai'),
+      label: "Selesai",
+      value: countByStatus("selesai"),
       icon: CheckCircle,
-      bgClass: 'bg-success',
-      onClick: () => navigate('/admin/reports'),
-      footerText: 'Lihat riwayat',
+      bgClass: "bg-success",
+      onClick: () => navigate("/admin/reports"),
+      footerText: "Lihat riwayat",
     },
   ];
 
@@ -138,7 +154,13 @@ export default function Dashboard() {
 
   const kecamatanCount = new Set(disasterRecords.map((d) => d.kecamatan)).size;
   const totalKorban = disasterRecords.reduce((sum, r) => {
-    return sum + (Number(r.korban_ps) || 0) + (Number(r.korban_md) || 0) + (Number(r.korban_lb) || 0) + (Number(r.korban_lr) || 0);
+    return (
+      sum +
+      (Number(r.korban_ps) || 0) +
+      (Number(r.korban_md) || 0) +
+      (Number(r.korban_lb) || 0) +
+      (Number(r.korban_lr) || 0)
+    );
   }, 0);
 
   if (loading) {
@@ -176,7 +198,7 @@ export default function Dashboard() {
           return (
             <div
               key={card.label}
-              className={`adminlte-small-box ${card.bgClass} ${showContent ? 'stat-card show' : 'stat-card'}`}
+              className={`adminlte-small-box ${card.bgClass} ${showContent ? "stat-card show" : "stat-card"}`}
               style={{ transitionDelay: `${i * 0.06}s` }}
             >
               <div className="inner text-white">
@@ -201,7 +223,10 @@ export default function Dashboard() {
 
       {/* Info Boxes - Kecamatan, Korban, Pendataan */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        <div className={`adminlte-card ${showContent ? 'stat-card show' : 'stat-card'}`} style={{ transitionDelay: '0.3s' }}>
+        <div
+          className={`adminlte-card ${showContent ? "stat-card show" : "stat-card"}`}
+          style={{ transitionDelay: "0.3s" }}
+        >
           <div className="adminlte-card-body flex items-center gap-4">
             <div className="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 shrink-0">
               <MapPin className="w-6 h-6" />
@@ -214,7 +239,10 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-        <div className={`adminlte-card ${showContent ? 'stat-card show' : 'stat-card'}`} style={{ transitionDelay: '0.36s' }}>
+        <div
+          className={`adminlte-card ${showContent ? "stat-card show" : "stat-card"}`}
+          style={{ transitionDelay: "0.36s" }}
+        >
           <div className="adminlte-card-body flex items-center gap-4">
             <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
               <MapPin className="w-6 h-6" />
@@ -227,7 +255,10 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-        <div className={`adminlte-card ${showContent ? 'stat-card show' : 'stat-card'}`} style={{ transitionDelay: '0.42s' }}>
+        <div
+          className={`adminlte-card ${showContent ? "stat-card show" : "stat-card"}`}
+          style={{ transitionDelay: "0.42s" }}
+        >
           <div className="adminlte-card-body flex items-center gap-4">
             <div className="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center text-red-600 shrink-0">
               <Users className="w-6 h-6" />
@@ -245,7 +276,9 @@ export default function Dashboard() {
       {/* Charts Row - AdminLTE v3 card style */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
         {/* Pie Chart - Distribusi Status */}
-        <div className={`adminlte-card ${showContent ? 'chart-enter show' : 'chart-enter'}`}>
+        <div
+          className={`adminlte-card ${showContent ? "chart-enter show" : "chart-enter"}`}
+        >
           <div className="adminlte-card-header">
             <h3 className="card-title flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-blue-500" />
@@ -254,21 +287,31 @@ export default function Dashboard() {
           </div>
           <div className="adminlte-card-body">
             {pieData.length === 0 ? (
-              <p className="text-sm text-gray-400 text-center py-10">Belum ada data</p>
+              <p className="text-sm text-gray-400 text-center py-10">
+                Belum ada data
+              </p>
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <PieChart>
-                  <Pie data={pieData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} paddingAngle={3} strokeWidth={0}>
+                  <Pie
+                    data={pieData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={55}
+                    outerRadius={85}
+                    paddingAngle={3}
+                    strokeWidth={0}
+                  >
                     {pieData.map((entry, i) => (
                       <Cell key={i} fill={entry.color} />
                     ))}
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      borderRadius: '0.375rem',
-                      border: '1px solid #dee2e6',
+                      borderRadius: "0.375rem",
+                      border: "1px solid #dee2e6",
                       fontSize: 12,
-                      boxShadow: '0 2px 4px rgba(0,0,0,.1)',
+                      boxShadow: "0 2px 4px rgba(0,0,0,.1)",
                     }}
                   />
                   <Legend
@@ -276,7 +319,7 @@ export default function Dashboard() {
                     height={30}
                     iconType="circle"
                     iconSize={8}
-                    wrapperStyle={{ fontSize: '12px' }}
+                    wrapperStyle={{ fontSize: "12px" }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -285,7 +328,10 @@ export default function Dashboard() {
         </div>
 
         {/* Bar Chart - Laporan per Jenis */}
-        <div className={`adminlte-card lg:col-span-2 ${showContent ? 'chart-enter show' : 'chart-enter'}`} style={{ transitionDelay: '0.08s' }}>
+        <div
+          className={`adminlte-card lg:col-span-2 ${showContent ? "chart-enter show" : "chart-enter"}`}
+          style={{ transitionDelay: "0.08s" }}
+        >
           <div className="adminlte-card-header">
             <h3 className="card-title flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-orange-500" />
@@ -294,22 +340,43 @@ export default function Dashboard() {
           </div>
           <div className="adminlte-card-body">
             {byType.length === 0 ? (
-              <p className="text-sm text-gray-400 text-center py-10">Belum ada data</p>
+              <p className="text-sm text-gray-400 text-center py-10">
+                Belum ada data
+              </p>
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={byType}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#f0f0f0"
+                  />
+                  <XAxis
+                    dataKey="name"
+                    tick={{ fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip
                     contentStyle={{
-                      borderRadius: '0.375rem',
-                      border: '1px solid #dee2e6',
+                      borderRadius: "0.375rem",
+                      border: "1px solid #dee2e6",
                       fontSize: 12,
-                      boxShadow: '0 2px 4px rgba(0,0,0,.1)',
+                      boxShadow: "0 2px 4px rgba(0,0,0,.1)",
                     }}
                   />
-                  <Bar dataKey="jumlah" fill="#e65100" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                  <Bar
+                    dataKey="jumlah"
+                    fill="#e65100"
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={40}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -318,7 +385,10 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Reports Table - AdminLTE v3 card style */}
-      <div className={`adminlte-card ${showContent ? 'chart-enter show' : 'chart-enter'}`} style={{ transitionDelay: '0.16s' }}>
+      <div
+        className={`adminlte-card ${showContent ? "chart-enter show" : "chart-enter"}`}
+        style={{ transitionDelay: "0.16s" }}
+      >
         <div className="adminlte-card-header">
           <h3 className="card-title flex items-center gap-2">
             <FileText className="w-4 h-4 text-blue-500" />
@@ -346,16 +416,22 @@ export default function Dashboard() {
                         {r.tracking_code}
                       </span>
                     </td>
-                    <td className="font-medium text-gray-800">{r.reporter_name}</td>
+                    <td className="font-medium text-gray-800">
+                      {r.reporter_name}
+                    </td>
                     <td>
                       <span className="inline-flex items-center gap-1.5 text-gray-600">
                         <span className="w-2 h-2 rounded-full bg-orange-400"></span>
                         {r.disaster_type}
                       </span>
                     </td>
-                    <td className="text-gray-500 truncate max-w-[200px]">{r.address}</td>
+                    <td className="text-gray-500 truncate max-w-[200px]">
+                      {r.address}
+                    </td>
                     <td className="text-center pr-6">
-                      <span className={`adminlte-badge ${STATUS_TEXT_BG[r.status]}`}>
+                      <span
+                        className={`adminlte-badge ${STATUS_TEXT_BG[r.status]}`}
+                      >
                         {STATUS_LABELS[r.status]}
                       </span>
                     </td>
@@ -364,7 +440,9 @@ export default function Dashboard() {
               </tbody>
             </table>
             {recent.length === 0 && (
-              <p className="text-sm text-gray-500 py-10 text-center">Belum ada laporan.</p>
+              <p className="text-sm text-gray-500 py-10 text-center">
+                Belum ada laporan.
+              </p>
             )}
           </div>
         </div>

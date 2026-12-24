@@ -1,12 +1,12 @@
-import api from './api';
+import api from "./api";
 
 export const getItems = async (filters = {}) => {
-  const { data } = await api.get('/inventory', { params: filters });
+  const { data } = await api.get("/inventory", { params: filters });
   return data;
 };
 
 export const createItem = async (payload) => {
-  const { data } = await api.post('/inventory', payload);
+  const { data } = await api.post("/inventory", payload);
   return data;
 };
 

@@ -112,7 +112,7 @@ export default function StorySection() {
                   <picture>
                     <source srcSet="/assets/hero-bpbd.webp" type="image/webp" />
                     <img
-                      src="/assets/BPBD KOTA SEMARANG.jpeg"
+                      src="/assets/bpbd-kota-semarang.jpeg"
                       alt="Kantor BPBD Kota Semarang"
                       loading="lazy"
                       decoding="async"

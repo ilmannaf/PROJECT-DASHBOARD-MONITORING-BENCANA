@@ -1,4 +1,4 @@
-import api from './api';
+import api from "./api";
 
 export const getLocations = async (type) => {
   const { data } = await api.get(`/locations/${type}`);
@@ -21,9 +21,11 @@ export const deleteLocation = async (type, id) => {
 };
 
 export const exportLocations = async (type) => {
-  const response = await api.get(`/locations/${type}/export`, { responseType: 'blob' });
+  const response = await api.get(`/locations/${type}/export`, {
+    responseType: "blob",
+  });
   const url = window.URL.createObjectURL(new Blob([response.data]));
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = url;
   link.download = `${type}-lokasi.xlsx`;
   link.click();

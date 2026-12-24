@@ -73,7 +73,11 @@
   border-radius: 14px;
   border: 1px solid transparent;
   opacity: 0.4;
-  transition: opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ln-ease);
+  transition:
+    opacity 0.4s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s var(--ln-ease);
 }
 
 .ln-story__step.is-active {
@@ -97,7 +101,10 @@
   letter-spacing: 0.04em;
   color: var(--ln-paper-text);
   font-variant-numeric: tabular-nums;
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
 }
 
 .ln-story__step.is-active .ln-story__step-idx {
@@ -142,7 +149,9 @@
   aspect-ratio: 5 / 4;
   max-height: 68svh;
   width: 100%;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5), 0 0 0 10px rgba(255, 255, 255, 0.025);
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.5),
+    0 0 0 10px rgba(255, 255, 255, 0.025);
   will-change: clip-path;
 }
 

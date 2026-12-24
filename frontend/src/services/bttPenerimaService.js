@@ -1,4 +1,4 @@
-import api from './api';
+import api from "./api";
 
 const bttPenerimaService = {
   getBttPenerimaByBttId: async (bttId) => {
@@ -12,7 +12,7 @@ const bttPenerimaService = {
   },
 
   createBttPenerima: async (data) => {
-    const response = await api.post('/btt-penerima', data);
+    const response = await api.post("/btt-penerima", data);
     return response.data;
   },
 
@@ -27,14 +27,16 @@ const bttPenerimaService = {
   },
 
   exportBttPenerima: async () => {
-    const response = await api.get('/btt-penerima/export', { responseType: 'blob' });
+    const response = await api.get("/btt-penerima/export", {
+      responseType: "blob",
+    });
     const url = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
-    link.download = 'rekapan-penerima-bantuan-btt.xlsx';
+    link.download = "rekapan-penerima-bantuan-btt.xlsx";
     link.click();
     window.URL.revokeObjectURL(url);
-  }
+  },
 };
 
 export default bttPenerimaService;

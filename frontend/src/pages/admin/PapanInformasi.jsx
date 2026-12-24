@@ -34,12 +34,30 @@ function getStatusInfo(item) {
     start.setHours(parseInt(sh), parseInt(sm), 0, 0);
 
     if (now >= start && now <= end) {
-      return { label: "Sedang Berlangsung", color: "bg-emerald-500", text: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-500/30" };
+      return {
+        label: "Sedang Berlangsung",
+        color: "bg-emerald-500",
+        text: "text-emerald-700 dark:text-emerald-400",
+        bg: "bg-emerald-50 dark:bg-emerald-500/10",
+        border: "border-emerald-200 dark:border-emerald-500/30",
+      };
     }
     if (now < start) {
-      return { label: "Akan Datang", color: "bg-brand-500", text: "text-brand-700 dark:text-brand-400", bg: "bg-brand-50 dark:bg-brand-500/10", border: "border-brand-200 dark:border-brand-500/30" };
+      return {
+        label: "Akan Datang",
+        color: "bg-brand-500",
+        text: "text-brand-700 dark:text-brand-400",
+        bg: "bg-brand-50 dark:bg-brand-500/10",
+        border: "border-brand-200 dark:border-brand-500/30",
+      };
     }
-    return { label: "Selesai", color: "bg-gray-400", text: "text-gray-500 dark:text-gray-400", bg: "bg-gray-50 dark:bg-white/5", border: "border-gray-200 dark:border-white/10" };
+    return {
+      label: "Selesai",
+      color: "bg-gray-400",
+      text: "text-gray-500 dark:text-gray-400",
+      bg: "bg-gray-50 dark:bg-white/5",
+      border: "border-gray-200 dark:border-white/10",
+    };
   }
 
   const start = new Date(itemDate);
@@ -47,9 +65,29 @@ function getStatusInfo(item) {
   start.setHours(parseInt(sh), parseInt(sm), 0, 0);
 
   const diff = start - now;
-  if (diff > 0) return { label: "Akan Datang", color: "bg-brand-500", text: "text-brand-700 dark:text-brand-400", bg: "bg-brand-50 dark:bg-brand-500/10", border: "border-brand-200 dark:border-brand-500/30" };
-  if (diff > -3600000) return { label: "Sedang Berlangsung", color: "bg-emerald-500", text: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-500/30" };
-  return { label: "Selesai", color: "bg-gray-400", text: "text-gray-500 dark:text-gray-400", bg: "bg-gray-50 dark:bg-white/5", border: "border-gray-200 dark:border-white/10" };
+  if (diff > 0)
+    return {
+      label: "Akan Datang",
+      color: "bg-brand-500",
+      text: "text-brand-700 dark:text-brand-400",
+      bg: "bg-brand-50 dark:bg-brand-500/10",
+      border: "border-brand-200 dark:border-brand-500/30",
+    };
+  if (diff > -3600000)
+    return {
+      label: "Sedang Berlangsung",
+      color: "bg-emerald-500",
+      text: "text-emerald-700 dark:text-emerald-400",
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      border: "border-emerald-200 dark:border-emerald-500/30",
+    };
+  return {
+    label: "Selesai",
+    color: "bg-gray-400",
+    text: "text-gray-500 dark:text-gray-400",
+    bg: "bg-gray-50 dark:bg-white/5",
+    border: "border-gray-200 dark:border-white/10",
+  };
 }
 
 function getTodayString() {
@@ -66,7 +104,9 @@ export default function PapanInformasi() {
   const [loading, setLoading] = useState(true);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [isDark, setIsDark] = useState(() => localStorage.getItem("papan-informasi-dark") === "true");
+  const [isDark, setIsDark] = useState(
+    () => localStorage.getItem("papan-informasi-dark") === "true",
+  );
 
   const fetchData = useCallback(async () => {
     try {
@@ -123,35 +163,63 @@ export default function PapanInformasi() {
       return a.info_date.split("T")[0] === getTodayString();
     })
     .sort((a, b) => {
-      if (a.start_time && b.start_time) return a.start_time.localeCompare(b.start_time);
+      if (a.start_time && b.start_time)
+        return a.start_time.localeCompare(b.start_time);
       return 0;
     });
 
-  const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-  const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  const dayNames = [
+    "Minggu",
+    "Senin",
+    "Selasa",
+    "Rabu",
+    "Kamis",
+    "Jumat",
+    "Sabtu",
+  ];
+  const monthNames = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+  ];
 
   const today = new Date();
   const hariIni = `${dayNames[today.getDay()]}, ${today.getDate()} ${monthNames[today.getMonth()]} ${today.getFullYear()}`;
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${
-      isDark
-        ? "bg-gray-950 text-gray-100"
-        : "bg-gradient-to-b from-orange-50/80 via-white to-gray-50 text-gray-900"
-    } ${isFullscreen ? "p-4" : ""}`}>
-      {/* Header */}
-      <header className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
+    <div
+      className={`min-h-screen transition-colors duration-300 ${
         isDark
-          ? "bg-gray-950/95 border-white/10"
-          : "bg-white/90 border-gray-200/80"
-      }`}>
+          ? "bg-gray-950 text-gray-100"
+          : "bg-gradient-to-b from-orange-50/80 via-white to-gray-50 text-gray-900"
+      } ${isFullscreen ? "p-4" : ""}`}
+    >
+      {/* Header */}
+      <header
+        className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
+          isDark
+            ? "bg-gray-950/95 border-white/10"
+            : "bg-white/90 border-gray-200/80"
+        }`}
+      >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {!isFullscreen && (
               <button
                 onClick={() => navigate("/admin/dashboard")}
                 className={`p-2 rounded-lg transition-colors ${
-                  isDark ? "text-gray-400 hover:text-white hover:bg-white/10" : "text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+                  isDark
+                    ? "text-gray-400 hover:text-white hover:bg-white/10"
+                    : "text-gray-400 hover:text-gray-700 hover:bg-gray-100"
                 }`}
                 title="Kembali ke Dashboard"
               >
@@ -164,27 +232,39 @@ export default function PapanInformasi() {
               className="w-10 h-10 rounded-xl object-cover shadow-sm"
             />
             <div>
-              <h1 className={`text-lg sm:text-xl font-bold tracking-tight ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}>
+              <h1
+                className={`text-lg sm:text-xl font-bold tracking-tight ${
+                  isDark ? "text-white" : "text-gray-900"
+                }`}
+              >
                 Papan Informasi
               </h1>
-              <p className={`text-[11px] font-medium ${
-                isDark ? "text-gray-500" : "text-gray-400"
-              }`}>
+              <p
+                className={`text-[11px] font-medium ${
+                  isDark ? "text-gray-500" : "text-gray-400"
+                }`}
+              >
                 BPBD Kota Semarang
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className={`hidden sm:flex items-center gap-2.5 rounded-xl px-4 py-2.5 font-mono text-lg font-bold tracking-wider ${
-              isDark
-                ? "bg-white/5 border border-white/10 text-white"
-                : "bg-white border border-gray-200 text-gray-800 shadow-sm"
-            }`}>
-              <Clock className={`w-4 h-4 ${isDark ? "text-brand-400" : "text-brand-500"}`} />
-              {currentTime.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            <div
+              className={`hidden sm:flex items-center gap-2.5 rounded-xl px-4 py-2.5 font-mono text-lg font-bold tracking-wider ${
+                isDark
+                  ? "bg-white/5 border border-white/10 text-white"
+                  : "bg-white border border-gray-200 text-gray-800 shadow-sm"
+              }`}
+            >
+              <Clock
+                className={`w-4 h-4 ${isDark ? "text-brand-400" : "text-brand-500"}`}
+              />
+              {currentTime.toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              })}
             </div>
 
             <button
@@ -196,7 +276,9 @@ export default function PapanInformasi() {
               }`}
               title="Refresh"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw
+                className={`w-4 h-4 ${loading ? "animate-spin" : ""}`}
+              />
             </button>
 
             <button
@@ -208,7 +290,11 @@ export default function PapanInformasi() {
               }`}
               title="Toggle tema (D)"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDark ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
             </button>
 
             <button
@@ -220,30 +306,46 @@ export default function PapanInformasi() {
               }`}
               title="Fullscreen (F)"
             >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              {isFullscreen ? (
+                <Minimize2 className="w-4 h-4" />
+              ) : (
+                <Maximize2 className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
       {/* Date bar */}
-      <div className={`border-b transition-colors duration-300 ${
-        isDark ? "border-white/5 bg-white/[0.02]" : "border-gray-100 bg-white/60"
-      }`}>
+      <div
+        className={`border-b transition-colors duration-300 ${
+          isDark
+            ? "border-white/5 bg-white/[0.02]"
+            : "border-gray-100 bg-white/60"
+        }`}
+      >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={`flex items-center gap-2.5 px-4 py-2 rounded-xl ${
-              isDark
-                ? "bg-brand-500/15 border border-brand-500/30"
-                : "bg-brand-50 border border-brand-200"
-            }`}>
-              <Calendar className={`w-4 h-4 ${isDark ? "text-brand-400" : "text-brand-500"}`} />
-              <span className={`text-sm font-bold ${isDark ? "text-brand-400" : "text-brand-600"}`}>
+            <div
+              className={`flex items-center gap-2.5 px-4 py-2 rounded-xl ${
+                isDark
+                  ? "bg-brand-500/15 border border-brand-500/30"
+                  : "bg-brand-50 border border-brand-200"
+              }`}
+            >
+              <Calendar
+                className={`w-4 h-4 ${isDark ? "text-brand-400" : "text-brand-500"}`}
+              />
+              <span
+                className={`text-sm font-bold ${isDark ? "text-brand-400" : "text-brand-600"}`}
+              >
                 {hariIni}
               </span>
             </div>
           </div>
-          <div className={`text-xs ${isDark ? "text-gray-600" : "text-gray-400"}`}>
+          <div
+            className={`text-xs ${isDark ? "text-gray-600" : "text-gray-400"}`}
+          >
             Auto-refresh tiap 30 detik
           </div>
         </div>
@@ -253,22 +355,36 @@ export default function PapanInformasi() {
       <main className="mx-auto max-w-5xl px-4 sm:px-6 py-6">
         {loading && items.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-32">
-            <div className={`w-12 h-12 rounded-full border-4 animate-spin mb-4 ${
-              isDark ? "border-white/10 border-t-brand-500" : "border-gray-200 border-t-brand-500"
-            }`} />
-            <p className={`text-sm font-medium ${isDark ? "text-gray-500" : "text-gray-400"}`}>
+            <div
+              className={`w-12 h-12 rounded-full border-4 animate-spin mb-4 ${
+                isDark
+                  ? "border-white/10 border-t-brand-500"
+                  : "border-gray-200 border-t-brand-500"
+              }`}
+            />
+            <p
+              className={`text-sm font-medium ${isDark ? "text-gray-500" : "text-gray-400"}`}
+            >
               Memuat jadwal hari ini...
             </p>
           </div>
         ) : todayItems.length === 0 ? (
-          <div className={`flex flex-col items-center justify-center py-32 rounded-2xl ${
-            isDark ? "bg-white/[0.02]" : "bg-white"
-          }`}>
-            <Calendar className={`w-12 h-12 mb-4 ${isDark ? "text-gray-700" : "text-gray-300"}`} />
-            <p className={`text-lg font-semibold ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+          <div
+            className={`flex flex-col items-center justify-center py-32 rounded-2xl ${
+              isDark ? "bg-white/[0.02]" : "bg-white"
+            }`}
+          >
+            <Calendar
+              className={`w-12 h-12 mb-4 ${isDark ? "text-gray-700" : "text-gray-300"}`}
+            />
+            <p
+              className={`text-lg font-semibold ${isDark ? "text-gray-400" : "text-gray-600"}`}
+            >
               Belum ada jadwal hari ini
             </p>
-            <p className={`text-sm mt-1 ${isDark ? "text-gray-600" : "text-gray-400"}`}>
+            <p
+              className={`text-sm mt-1 ${isDark ? "text-gray-600" : "text-gray-400"}`}
+            >
               Tambah jadwal melalui menu "Papan Informasi" di sidebar
             </p>
           </div>
@@ -286,18 +402,24 @@ export default function PapanInformasi() {
                   }`}
                 >
                   {/* Time block */}
-                  <div className={`shrink-0 w-20 text-center py-2 px-3 rounded-lg ${
-                    isDark ? "bg-brand-500/10" : "bg-brand-50"
-                  }`}>
-                    <span className={`block text-lg font-mono font-bold leading-tight ${
-                      isDark ? "text-brand-400" : "text-brand-600"
-                    }`}>
+                  <div
+                    className={`shrink-0 w-20 text-center py-2 px-3 rounded-lg ${
+                      isDark ? "bg-brand-500/10" : "bg-brand-50"
+                    }`}
+                  >
+                    <span
+                      className={`block text-lg font-mono font-bold leading-tight ${
+                        isDark ? "text-brand-400" : "text-brand-600"
+                      }`}
+                    >
                       {formatTime(item.start_time)}
                     </span>
                     {item.end_time && (
-                      <span className={`block text-xs font-mono mt-0.5 ${
-                        isDark ? "text-gray-500" : "text-gray-400"
-                      }`}>
+                      <span
+                        className={`block text-xs font-mono mt-0.5 ${
+                          isDark ? "text-gray-500" : "text-gray-400"
+                        }`}
+                      >
                         — {formatTime(item.end_time)}
                       </span>
                     )}
@@ -307,33 +429,47 @@ export default function PapanInformasi() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className={`text-sm font-bold leading-tight ${
-                          isDark ? "text-white" : "text-gray-900"
-                        }`}>
+                        <h3
+                          className={`text-sm font-bold leading-tight ${
+                            isDark ? "text-white" : "text-gray-900"
+                          }`}
+                        >
                           {item.title}
                         </h3>
                         {item.location && (
-                          <div className={`flex items-center gap-1.5 mt-1.5 ${
-                            isDark ? "text-gray-400" : "text-gray-500"
-                          }`}>
+                          <div
+                            className={`flex items-center gap-1.5 mt-1.5 ${
+                              isDark ? "text-gray-400" : "text-gray-500"
+                            }`}
+                          >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
-                            <span className="text-xs truncate">{item.location}</span>
+                            <span className="text-xs truncate">
+                              {item.location}
+                            </span>
                           </div>
                         )}
                         {item.description && (
-                          <p className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
-                            isDark ? "text-gray-500" : "text-gray-400"
-                          }`}>
+                          <p
+                            className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
+                              isDark ? "text-gray-500" : "text-gray-400"
+                            }`}
+                          >
                             {item.description}
                           </p>
                         )}
                       </div>
 
                       {/* Status badge */}
-                      <span className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold border ${status.bg} ${status.text} ${status.border}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${status.color} ${
-                          status.label === "Sedang Berlangsung" ? "animate-pulse" : ""
-                        }`} />
+                      <span
+                        className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold border ${status.bg} ${status.text} ${status.border}`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${status.color} ${
+                            status.label === "Sedang Berlangsung"
+                              ? "animate-pulse"
+                              : ""
+                          }`}
+                        />
                         {status.label}
                       </span>
                     </div>
@@ -347,26 +483,50 @@ export default function PapanInformasi() {
 
       {/* Footer */}
       {!isFullscreen && (
-        <footer className={`border-t py-4 mt-8 transition-colors duration-300 ${
-          isDark ? "border-white/5" : "border-gray-100"
-        }`}>
+        <footer
+          className={`border-t py-4 mt-8 transition-colors duration-300 ${
+            isDark ? "border-white/5" : "border-gray-100"
+          }`}
+        >
           <div className="mx-auto max-w-5xl px-4 sm:px-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <img src="/assets/logo-bpbd.jpg" alt="Logo BPBD" className="w-5 h-5 rounded object-cover" />
-              <span className={`text-xs ${isDark ? "text-gray-600" : "text-gray-400"}`}>
+              <img
+                src="/assets/logo-bpbd.jpg"
+                alt="Logo BPBD"
+                className="w-5 h-5 rounded object-cover"
+              />
+              <span
+                className={`text-xs ${isDark ? "text-gray-600" : "text-gray-400"}`}
+              >
                 © 2026 BPBD Kota Semarang
               </span>
             </div>
-            <div className={`flex items-center gap-3 text-[11px] ${isDark ? "text-gray-600" : "text-gray-400"}`}>
+            <div
+              className={`flex items-center gap-3 text-[11px] ${isDark ? "text-gray-600" : "text-gray-400"}`}
+            >
               <span className="hidden sm:inline">
-                <kbd className={`px-1.5 py-0.5 rounded font-mono text-[10px] ${
-                  isDark ? "bg-white/10 text-gray-500" : "bg-gray-100 text-gray-500"
-                }`}>F</kbd> fullscreen
+                <kbd
+                  className={`px-1.5 py-0.5 rounded font-mono text-[10px] ${
+                    isDark
+                      ? "bg-white/10 text-gray-500"
+                      : "bg-gray-100 text-gray-500"
+                  }`}
+                >
+                  F
+                </kbd>{" "}
+                fullscreen
               </span>
               <span className="hidden sm:inline">
-                <kbd className={`px-1.5 py-0.5 rounded font-mono text-[10px] ${
-                  isDark ? "bg-white/10 text-gray-500" : "bg-gray-100 text-gray-500"
-                }`}>D</kbd> tema
+                <kbd
+                  className={`px-1.5 py-0.5 rounded font-mono text-[10px] ${
+                    isDark
+                      ? "bg-white/10 text-gray-500"
+                      : "bg-gray-100 text-gray-500"
+                  }`}
+                >
+                  D
+                </kbd>{" "}
+                tema
               </span>
             </div>
           </div>

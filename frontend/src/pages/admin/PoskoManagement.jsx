@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
-import { getPosko, createPosko, updatePosko, deletePosko } from "../../services/poskoService";
+import {
+  getPosko,
+  createPosko,
+  updatePosko,
+  deletePosko,
+} from "../../services/poskoService";
 import { isAdmin } from "../../services/authService";
 import { Building2, Plus, X, Pencil, Trash2 } from "lucide-react";
-import AnimatedNumber from '../../components/AnimatedNumber';
-import { SkeletonTable } from '../../components/Skeleton';
+import AnimatedNumber from "../../components/AnimatedNumber";
+import { SkeletonTable } from "../../components/Skeleton";
 
 const inputClass =
   "w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition shadow-sm bg-white";
@@ -22,7 +27,10 @@ export default function PoskoManagement() {
     getPosko()
       .then(setPoskoList)
       .catch(console.error)
-      .finally(() => { setLoading(false); setTimeout(() => setShowContent(true), 80); });
+      .finally(() => {
+        setLoading(false);
+        setTimeout(() => setShowContent(true), 80);
+      });
   };
 
   useEffect(() => {
@@ -30,7 +38,8 @@ export default function PoskoManagement() {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleEdit = (posko) => {
     setEditingId(posko.id);
@@ -66,7 +75,10 @@ export default function PoskoManagement() {
       resetForm();
       loadPosko();
     } catch (err) {
-      alert(err.response?.data?.message || (editingId ? "Gagal update posko" : "Gagal menambah posko"));
+      alert(
+        err.response?.data?.message ||
+          (editingId ? "Gagal update posko" : "Gagal menambah posko"),
+      );
     }
   };
 
@@ -79,8 +91,12 @@ export default function PoskoManagement() {
               <Building2 className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Manajemen Posko</h1>
-              <p className="text-gray-500 text-sm mt-0.5">Kelola data posko tanggap darurat BPBD</p>
+              <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+                Manajemen Posko
+              </h1>
+              <p className="text-gray-500 text-sm mt-0.5">
+                Kelola data posko tanggap darurat BPBD
+              </p>
             </div>
           </div>
         </div>
@@ -92,7 +108,11 @@ export default function PoskoManagement() {
             }}
             className="btn btn-primary flex items-center gap-2 shadow-lg shadow-brand-500/25 px-5 py-3"
           >
-            {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+            {showForm ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Plus className="w-5 h-5" />
+            )}
             {showForm ? "Tutup Form" : "Tambah Posko"}
           </button>
         )}
@@ -104,9 +124,14 @@ export default function PoskoManagement() {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center">
               <Plus className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900">{editingId ? 'Edit Posko' : 'Formulir Posko'}</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              {editingId ? "Edit Posko" : "Formulir Posko"}
+            </h2>
           </div>
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Nama Posko <span className="text-red-500">*</span>
@@ -121,7 +146,9 @@ export default function PoskoManagement() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Alamat</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Alamat
+              </label>
               <input
                 name="address"
                 value={form.address}
@@ -132,9 +159,13 @@ export default function PoskoManagement() {
             </div>
             <div className="md:col-span-2 flex gap-3">
               <button type="submit" className="flex-1 btn btn-primary py-3.5">
-                {editingId ? 'Simpan Perubahan' : 'Simpan Posko'}
+                {editingId ? "Simpan Perubahan" : "Simpan Posko"}
               </button>
-              <button type="button" onClick={resetForm} className="btn btn-secondary py-3.5 px-8">
+              <button
+                type="button"
+                onClick={resetForm}
+                className="btn btn-secondary py-3.5 px-8"
+              >
                 Batal
               </button>
             </div>
@@ -142,8 +173,12 @@ export default function PoskoManagement() {
         </div>
       )}
 
-      <div className={`stat-card bg-white rounded-3xl shadow-xl shadow-gray-200/60 border border-gray-100 p-6 mb-6 ${showContent ? 'show' : ''}`}>
-        <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Total Posko</p>
+      <div
+        className={`stat-card bg-white rounded-3xl shadow-xl shadow-gray-200/60 border border-gray-100 p-6 mb-6 ${showContent ? "show" : ""}`}
+      >
+        <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+          Total Posko
+        </p>
         <p className="text-3xl font-extrabold text-brand-600">
           <AnimatedNumber value={poskoList.length} />
         </p>
@@ -155,7 +190,9 @@ export default function PoskoManagement() {
             <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
             Daftar Posko
           </h2>
-          <span className="text-xs text-gray-400">{poskoList.length} posko</span>
+          <span className="text-xs text-gray-400">
+            {poskoList.length} posko
+          </span>
         </div>
 
         {loading ? (
@@ -165,27 +202,40 @@ export default function PoskoManagement() {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-gray-50/80">
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Nama Posko</th>
-                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">Alamat</th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Nama Posko
+                  </th>
+                  <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Alamat
+                  </th>
                   {adminUser && (
-                    <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">Aksi</th>
+                    <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-500 text-center">
+                      Aksi
+                    </th>
                   )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {poskoList.length > 0 ? (
                   poskoList.map((p) => (
-                    <tr key={p.id} className="hover:bg-orange-50/40 transition-colors">
+                    <tr
+                      key={p.id}
+                      className="hover:bg-orange-50/40 transition-colors"
+                    >
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white flex items-center justify-center text-xs font-bold">
                             {p.name?.charAt(0)?.toUpperCase()}
                           </div>
-                          <span className="font-semibold text-gray-900 text-sm">{p.name}</span>
+                          <span className="font-semibold text-gray-900 text-sm">
+                            {p.name}
+                          </span>
                         </div>
                       </td>
                       <td className="py-4 px-6">
-                        <span className="text-sm text-gray-600">{p.address || "-"}</span>
+                        <span className="text-sm text-gray-600">
+                          {p.address || "-"}
+                        </span>
                       </td>
                       {adminUser && (
                         <td className="py-4 px-6 text-center">
@@ -211,14 +261,21 @@ export default function PoskoManagement() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={adminUser ? 3 : 2} className="py-20 text-center">
+                    <td
+                      colSpan={adminUser ? 3 : 2}
+                      className="py-20 text-center"
+                    >
                       <div className="flex flex-col items-center gap-4">
                         <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center">
                           <Building2 className="w-10 h-10 text-gray-300" />
                         </div>
                         <div>
-                          <p className="text-lg font-semibold text-gray-700">Belum ada data posko</p>
-                          <p className="text-sm text-gray-400 mt-1">Klik "Tambah Posko" untuk menambahkan</p>
+                          <p className="text-lg font-semibold text-gray-700">
+                            Belum ada data posko
+                          </p>
+                          <p className="text-sm text-gray-400 mt-1">
+                            Klik "Tambah Posko" untuk menambahkan
+                          </p>
                         </div>
                       </div>
                     </td>

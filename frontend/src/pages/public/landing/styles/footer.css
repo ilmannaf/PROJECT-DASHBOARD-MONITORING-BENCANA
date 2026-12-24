@@ -12,7 +12,12 @@
   left: 0;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 111, 0, 0.55), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 111, 0, 0.55),
+    transparent
+  );
 }
 
 .ln-footer__grid {
@@ -84,7 +89,9 @@
   color: rgba(245, 241, 232, 0.52);
   font-size: 12.5px;
   text-align: left;
-  transition: color 0.25s ease, transform 0.3s var(--ln-ease);
+  transition:
+    color 0.25s ease,
+    transform 0.3s var(--ln-ease);
 }
 
 .ln-footer__link::before {

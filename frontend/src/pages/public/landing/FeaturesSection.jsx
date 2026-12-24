@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { BarChart3, FileText, Zap } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 

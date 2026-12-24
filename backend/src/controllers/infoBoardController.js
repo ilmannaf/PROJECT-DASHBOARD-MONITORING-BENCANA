@@ -1,24 +1,37 @@
-const pool = require('../config/db');
+const pool = require("../config/db");
 
 // CREATE
 exports.createInfoBoard = async (req, res) => {
   try {
-    const { title, info_date, start_time, end_time, location, description } = req.body;
+    const { title, info_date, start_time, end_time, location, description } =
+      req.body;
 
     if (!title || !info_date || !start_time) {
-      return res.status(400).json({ message: 'Judul, tanggal, dan jam mulai wajib diisi' });
+      return res
+        .status(400)
+        .json({ message: "Judul, tanggal, dan jam mulai wajib diisi" });
     }
 
     const [result] = await pool.query(
       `INSERT INTO info_board (title, info_date, start_time, end_time, location, description, created_by)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [title, info_date, start_time, end_time || null, location || null, description || null, req.user.id]
+      [
+        title,
+        info_date,
+        start_time,
+        end_time || null,
+        location || null,
+        description || null,
+        req.user.id,
+      ],
     );
 
-    res.status(201).json({ message: 'Informasi berhasil ditambahkan', id: result.insertId });
+    res
+      .status(201)
+      .json({ message: "Informasi berhasil ditambahkan", id: result.insertId });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -34,7 +47,7 @@ exports.getInfoBoard = async (req, res) => {
     res.json(rows);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -51,7 +64,7 @@ exports.getInfoBoardPublic = async (req, res) => {
     res.json(rows);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -59,11 +72,22 @@ exports.getInfoBoardPublic = async (req, res) => {
 exports.updateInfoBoard = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, info_date, start_time, end_time, location, description, is_active } = req.body;
+    const {
+      title,
+      info_date,
+      start_time,
+      end_time,
+      location,
+      description,
+      is_active,
+    } = req.body;
 
-    const [existing] = await pool.query('SELECT * FROM info_board WHERE id = ?', [id]);
+    const [existing] = await pool.query(
+      "SELECT * FROM info_board WHERE id = ?",
+      [id],
+    );
     if (existing.length === 0) {
-      return res.status(404).json({ message: 'Data tidak ditemukan' });
+      return res.status(404).json({ message: "Data tidak ditemukan" });
     }
 
     await pool.query(
@@ -77,18 +101,21 @@ exports.updateInfoBoard = async (req, res) => {
         is_active = COALESCE(?, is_active)
        WHERE id = ?`,
       [
-        title, info_date, start_time,
+        title,
+        info_date,
+        start_time,
         end_time !== undefined ? end_time : existing[0].end_time,
-        location, description,
+        location,
+        description,
         is_active !== undefined ? is_active : existing[0].is_active,
-        id
-      ]
+        id,
+      ],
     );
 
-    res.json({ message: 'Informasi berhasil diperbarui' });
+    res.json({ message: "Informasi berhasil diperbarui" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };
 
@@ -96,15 +123,17 @@ exports.updateInfoBoard = async (req, res) => {
 exports.deleteInfoBoard = async (req, res) => {
   try {
     const { id } = req.params;
-    const [result] = await pool.query('DELETE FROM info_board WHERE id = ?', [id]);
+    const [result] = await pool.query("DELETE FROM info_board WHERE id = ?", [
+      id,
+    ]);
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ message: 'Data tidak ditemukan' });
+      return res.status(404).json({ message: "Data tidak ditemukan" });
     }
 
-    res.json({ message: 'Informasi berhasil dihapus' });
+    res.json({ message: "Informasi berhasil dihapus" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Terjadi kesalahan server' });
+    res.status(500).json({ message: "Terjadi kesalahan server" });
   }
 };

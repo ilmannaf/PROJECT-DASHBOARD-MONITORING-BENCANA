@@ -32,24 +32,42 @@ import {
   Building,
   Weight,
   MapPinned,
+  ScrollText,
 } from "lucide-react";
 
 const MENU_ITEMS = [
   { path: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { path: "/admin/reports", label: "Laporan Bencana", icon: FileText },
-  { path: "/admin/disaster-records", label: "Pendataan Bencana", icon: ClipboardList },
+  {
+    path: "/admin/disaster-records",
+    label: "Pendataan Bencana",
+    icon: ClipboardList,
+  },
   { path: "/admin/bidang3", label: "Distribusi Bantuan", icon: Building },
   { path: "/admin/users", label: "Manajemen Akun", icon: Users },
   { path: "/admin/inventory", label: "Inventaris", icon: Package },
   { path: "/admin/vehicles", label: "Kendaraan", icon: Car },
   { path: "/admin/posko", label: "Posko", icon: Building2 },
   { path: "/admin/activities", label: "Kegiatan", icon: Calendar },
-  { path: "/admin/water-distribution", label: "Pendistribusian Air Bersih", icon: Droplets },
-  { path: "/admin/unexpected-expenditure", label: "Belanja Tidak Terduga (BTT)", icon: Weight },
+  {
+    path: "/admin/water-distribution",
+    label: "Pendistribusian Air Bersih",
+    icon: Droplets,
+  },
+  {
+    path: "/admin/unexpected-expenditure",
+    label: "Belanja Tidak Terduga (BTT)",
+    icon: Weight,
+  },
   { path: "/admin/locations", label: "Peta Bencana", icon: MapPinned },
   { path: "/admin/info-board", label: "Papan Informasi", icon: Info },
-  { path: "/admin/papan-informasi", label: "Layar Papan Informasi", icon: Monitor },
+  {
+    path: "/admin/papan-informasi",
+    label: "Layar Papan Informasi",
+    icon: Monitor,
+  },
   { path: "/admin/login-history", label: "History Login", icon: Clock },
+  { path: "/admin/audit-logs", label: "Audit Log", icon: ScrollText },
   { path: "/admin/profile", label: "Profil", icon: UserCircle },
   { path: "/admin/petugas-profiles", label: "Profil Petugas", icon: UserCheck },
 ];
@@ -74,6 +92,7 @@ const BREADCRUMB_MAP = {
   "/admin/info-board": "Papan Informasi",
   "/admin/papan-informasi": "Layar Papan Informasi",
   "/admin/login-history": "History Login",
+  "/admin/audit-logs": "Audit Log",
   "/admin/profile": "Profil",
   "/admin/petugas-profiles": "Profil Petugas",
 };
@@ -99,7 +118,14 @@ export default function AdminLayout() {
 
   const MENU = isAdmin()
     ? MENU_ITEMS
-    : MENU_ITEMS.filter((item) => item.path !== "/admin/users" && item.path !== "/admin/petugas-profiles");
+    : MENU_ITEMS.filter(
+        (item) =>
+          ![
+            "/admin/users",
+            "/admin/petugas-profiles",
+            "/admin/audit-logs",
+          ].includes(item.path),
+      );
 
   const initials = user?.name
     ?.split(" ")
@@ -129,9 +155,9 @@ export default function AdminLayout() {
       setNotifications((prev) => [
         {
           id: Date.now(),
-          type: 'new_report',
-          title: 'Laporan Baru',
-          message: `${data.disaster_type} di ${data.address || '-'}`,
+          type: "new_report",
+          title: "Laporan Baru",
+          message: `${data.disaster_type} di ${data.address || "-"}`,
           time: new Date(),
           read: false,
         },
@@ -143,8 +169,8 @@ export default function AdminLayout() {
       setNotifications((prev) => [
         {
           id: Date.now(),
-          type: 'status_update',
-          title: 'Status Diperbarui',
+          type: "status_update",
+          title: "Status Diperbarui",
           message: `${data.tracking_code} → ${data.status}`,
           time: new Date(),
           read: false,
@@ -153,24 +179,27 @@ export default function AdminLayout() {
       ]);
     };
 
-    socket.on('new_report', onNewReport);
-    socket.on('report_status_updated', onStatusUpdate);
+    socket.on("new_report", onNewReport);
+    socket.on("report_status_updated", onStatusUpdate);
     return () => {
-      socket.off('new_report', onNewReport);
-      socket.off('report_status_updated', onStatusUpdate);
+      socket.off("new_report", onNewReport);
+      socket.off("report_status_updated", onStatusUpdate);
     };
   }, []);
 
   // Close notification dropdown on outside click
   useEffect(() => {
     const handleClick = (e) => {
-      if (notifDropdownRef.current && !notifDropdownRef.current.contains(e.target)) {
+      if (
+        notifDropdownRef.current &&
+        !notifDropdownRef.current.contains(e.target)
+      ) {
         setNotifOpen(false);
       }
     };
     if (notifOpen) {
-      document.addEventListener('mousedown', handleClick);
-      return () => document.removeEventListener('mousedown', handleClick);
+      document.addEventListener("mousedown", handleClick);
+      return () => document.removeEventListener("mousedown", handleClick);
     }
   }, [notifOpen]);
 
@@ -196,7 +225,9 @@ export default function AdminLayout() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className={`leading-tight min-w-0 ${sidebarCollapsed ? "hidden" : ""}`}>
+        <div
+          className={`leading-tight min-w-0 ${sidebarCollapsed ? "hidden" : ""}`}
+        >
           <p className="font-bold text-white text-sm tracking-tight">
             BPBD Kota Semarang
           </p>
@@ -208,7 +239,9 @@ export default function AdminLayout() {
 
       {/* Menu */}
       <nav className="flex-1 py-3 space-y-0.5 overflow-y-auto px-2">
-        <p className={`text-[10px] font-bold uppercase tracking-wider text-gray-500 px-3 mb-2 ${sidebarCollapsed ? "hidden" : ""}`}>
+        <p
+          className={`text-[10px] font-bold uppercase tracking-wider text-gray-500 px-3 mb-2 ${sidebarCollapsed ? "hidden" : ""}`}
+        >
           MENU
         </p>
         {MENU.map((item) => {
@@ -232,11 +265,19 @@ export default function AdminLayout() {
                     <motion.div
                       layoutId="sidebar-active"
                       className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-brand-500 rounded-r-full"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 30,
+                      }}
                     />
                   )}
                   <Icon className="w-[18px] h-[18px] shrink-0" />
-                  <span className={`flex-1 ${sidebarCollapsed ? "hidden" : ""}`}>{item.label}</span>
+                  <span
+                    className={`flex-1 ${sidebarCollapsed ? "hidden" : ""}`}
+                  >
+                    {item.label}
+                  </span>
                 </>
               )}
             </NavLink>
@@ -252,8 +293,12 @@ export default function AdminLayout() {
               {initials}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
-              <p className="text-[10px] text-gray-400 capitalize">{user?.role}</p>
+              <p className="text-xs font-semibold text-white truncate">
+                {user?.name}
+              </p>
+              <p className="text-[10px] text-gray-400 capitalize">
+                {user?.role}
+              </p>
             </div>
             <button
               onClick={handleLogout}
@@ -282,13 +327,12 @@ export default function AdminLayout() {
       {/* Mobile Overlay */}
       <div
         className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
-        <div
-          className="absolute inset-0 bg-black/50"
-          onClick={closeMobile}
-        />
+        <div className="absolute inset-0 bg-black/50" onClick={closeMobile} />
         <aside
           className={`absolute left-0 top-0 bottom-0 w-72 bg-[#343a40] text-white flex flex-col z-50 shadow-2xl ${
             mobileOpen ? "sidebar-drawer-enter" : "sidebar-drawer-exit"
@@ -307,7 +351,9 @@ export default function AdminLayout() {
       </div>
 
       {/* Main Content */}
-      <div className={`flex-1 min-w-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sidebarCollapsed ? "lg:ml-[60px]" : "lg:ml-64"}`}>
+      <div
+        className={`flex-1 min-w-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sidebarCollapsed ? "lg:ml-[60px]" : "lg:ml-64"}`}
+      >
         {/* Top Navbar */}
         <nav className="sticky top-0 z-20 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 adminlte-navbar transition-colors duration-300">
           <div className="flex items-center justify-between px-4 py-0 h-[57px]">
@@ -357,7 +403,11 @@ export default function AdminLayout() {
                 className="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-yellow-400 dark:hover:bg-white/10 rounded transition-all hidden sm:flex"
                 title={isDark ? "Mode Terang" : "Mode Gelap"}
               >
-                {isDark ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5" />}
+                {isDark ? (
+                  <Sun className="w-5 h-5 text-yellow-500" />
+                ) : (
+                  <Moon className="w-5 h-5" />
+                )}
               </button>
 
               {/* Notifications — functional dropdown */}
@@ -370,7 +420,7 @@ export default function AdminLayout() {
                   <Bell className="w-5 h-5" />
                   {unreadCount > 0 && (
                     <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
-                      {unreadCount > 9 ? '9+' : unreadCount}
+                      {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}
                 </button>
@@ -379,7 +429,9 @@ export default function AdminLayout() {
                 {notifOpen && (
                   <div className="absolute right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
                     <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-                      <h3 className="text-sm font-bold text-gray-900">Notifikasi</h3>
+                      <h3 className="text-sm font-bold text-gray-900">
+                        Notifikasi
+                      </h3>
                       <div className="flex items-center gap-2">
                         {notifications.length > 0 && (
                           <button
@@ -403,34 +455,47 @@ export default function AdminLayout() {
                       {notifications.length === 0 ? (
                         <div className="py-8 text-center">
                           <Bell className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                          <p className="text-sm text-gray-400">Belum ada notifikasi</p>
-                          <p className="text-[11px] text-gray-300 mt-1">Notifikasi laporan baru akan muncul di sini</p>
+                          <p className="text-sm text-gray-400">
+                            Belum ada notifikasi
+                          </p>
+                          <p className="text-[11px] text-gray-300 mt-1">
+                            Notifikasi laporan baru akan muncul di sini
+                          </p>
                         </div>
                       ) : (
                         notifications.map((notif) => (
                           <div
                             key={notif.id}
                             className={`px-4 py-3 border-b border-gray-50 hover:bg-gray-50 transition-colors ${
-                              !notif.read ? 'bg-blue-50/50' : ''
+                              !notif.read ? "bg-blue-50/50" : ""
                             }`}
                           >
                             <div className="flex items-start gap-3">
-                              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                                notif.type === 'new_report'
-                                  ? 'bg-red-100 text-red-600'
-                                  : 'bg-blue-100 text-blue-600'
-                              }`}>
-                                {notif.type === 'new_report' ? (
+                              <div
+                                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                                  notif.type === "new_report"
+                                    ? "bg-red-100 text-red-600"
+                                    : "bg-blue-100 text-blue-600"
+                                }`}
+                              >
+                                {notif.type === "new_report" ? (
                                   <FileText className="w-4 h-4" />
                                 ) : (
                                   <Clock className="w-4 h-4" />
                                 )}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <p className="text-xs font-bold text-gray-900">{notif.title}</p>
-                                <p className="text-xs text-gray-500 truncate">{notif.message}</p>
+                                <p className="text-xs font-bold text-gray-900">
+                                  {notif.title}
+                                </p>
+                                <p className="text-xs text-gray-500 truncate">
+                                  {notif.message}
+                                </p>
                                 <p className="text-[10px] text-gray-400 mt-1">
-                                  {notif.time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                                  {notif.time.toLocaleTimeString("id-ID", {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
                                 </p>
                               </div>
                               {!notif.read && (
@@ -457,7 +522,9 @@ export default function AdminLayout() {
                   <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
                     {initials}
                   </div>
-                  <span className="hidden sm:inline text-sm font-medium text-gray-700">{user?.name}</span>
+                  <span className="hidden sm:inline text-sm font-medium text-gray-700">
+                    {user?.name}
+                  </span>
                   <ChevronDown className="w-4 h-4 text-gray-400 hidden sm:block" />
                 </button>
 
@@ -465,11 +532,18 @@ export default function AdminLayout() {
                 {userDropdownOpen && (
                   <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
                     <div className="px-4 py-3 border-b border-gray-100">
-                      <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
-                      <p className="text-xs text-gray-500 capitalize">{user?.role}</p>
+                      <p className="text-sm font-semibold text-gray-900">
+                        {user?.name}
+                      </p>
+                      <p className="text-xs text-gray-500 capitalize">
+                        {user?.role}
+                      </p>
                     </div>
                     <button
-                      onClick={() => { navigate("/admin/profile"); setUserDropdownOpen(false); }}
+                      onClick={() => {
+                        navigate("/admin/profile");
+                        setUserDropdownOpen(false);
+                      }}
                       className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 transition-all"
                     >
                       <UserCircle className="w-4 h-4" />
@@ -505,9 +579,16 @@ export default function AdminLayout() {
             <nav className="flex items-center text-sm text-gray-500 dark:text-gray-400">
               <Home className="w-3.5 h-3.5 mr-1" />
               <span className="mx-1">/</span>
-              <NavLink to="/admin/dashboard" className="text-blue-600 hover:underline">Home</NavLink>
+              <NavLink
+                to="/admin/dashboard"
+                className="text-blue-600 hover:underline"
+              >
+                Home
+              </NavLink>
               <span className="mx-1">/</span>
-              <span className="text-gray-600 dark:text-gray-300">{currentBreadcrumb}</span>
+              <span className="text-gray-600 dark:text-gray-300">
+                {currentBreadcrumb}
+              </span>
             </nav>
           </div>
         </div>
@@ -529,8 +610,12 @@ export default function AdminLayout() {
 
         {/* Footer */}
         <footer className="adminlte-footer text-center text-sm">
-          <strong>Copyright &copy; 2024&nbsp;
-            <a href="#" className="text-blue-600 hover:underline">BPBD Kota Semarang</a>.
+          <strong>
+            Copyright &copy; 2024&nbsp;
+            <a href="#" className="text-blue-600 hover:underline">
+              BPBD Kota Semarang
+            </a>
+            .
           </strong>
           All rights reserved.
         </footer>

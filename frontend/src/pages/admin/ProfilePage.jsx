@@ -118,7 +118,13 @@ export default function ProfilePage() {
   const [statusDraft, setStatusDraft] = useState("on_duty");
   const [photoPreview, setPhotoPreview] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
-  const hasChanges = useMemo(() => bioDraft !== (profile.bio || "") || statusDraft !== (profile.status || "on_duty") || photoFile !== null, [bioDraft, statusDraft, photoFile, profile]);
+  const hasChanges = useMemo(
+    () =>
+      bioDraft !== (profile.bio || "") ||
+      statusDraft !== (profile.status || "on_duty") ||
+      photoFile !== null,
+    [bioDraft, statusDraft, photoFile, profile],
+  );
   const [showSavedToast, setShowSavedToast] = useState(false);
   const [showPhotoModal, setShowPhotoModal] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -132,7 +138,9 @@ export default function ProfilePage() {
       setProfile(data);
       setBioDraft(data.bio || "");
       setStatusDraft(data.status || "on_duty");
-      setPhotoPreview(data.photo_url ? getProtectedFileUrl(data.photo_url) : null);
+      setPhotoPreview(
+        data.photo_url ? getProtectedFileUrl(data.photo_url) : null,
+      );
     } catch (err) {
       console.error("Gagal memuat profil:", err);
     } finally {
@@ -204,7 +212,9 @@ export default function ProfilePage() {
   const handleDiscard = () => {
     setBioDraft(profile.bio || "");
     setStatusDraft(profile.status || "on_duty");
-    setPhotoPreview(profile.photo_url ? getProtectedFileUrl(profile.photo_url) : null);
+    setPhotoPreview(
+      profile.photo_url ? getProtectedFileUrl(profile.photo_url) : null,
+    );
     setPhotoFile(null);
   };
 
@@ -272,7 +282,9 @@ export default function ProfilePage() {
               className="relative bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm z-10"
             >
               <div className="flex items-center justify-between mb-5">
-                <h3 className="text-lg font-bold text-gray-900">Ubah Foto Profil</h3>
+                <h3 className="text-lg font-bold text-gray-900">
+                  Ubah Foto Profil
+                </h3>
                 <button
                   onClick={() => setShowPhotoModal(false)}
                   className="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition"
@@ -290,7 +302,9 @@ export default function ProfilePage() {
                     <Upload className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-gray-900">Unggah Foto</p>
+                    <p className="text-sm font-semibold text-gray-900">
+                      Unggah Foto
+                    </p>
                     <p className="text-xs text-gray-500">JPG, PNG, maks 2MB</p>
                   </div>
                 </button>
@@ -304,8 +318,12 @@ export default function ProfilePage() {
                       <Trash2 className="w-5 h-5" />
                     </div>
                     <div className="text-left">
-                      <p className="text-sm font-semibold text-red-700">Hapus Foto</p>
-                      <p className="text-xs text-red-400">Kembalikan ke avatar awal</p>
+                      <p className="text-sm font-semibold text-red-700">
+                        Hapus Foto
+                      </p>
+                      <p className="text-xs text-red-400">
+                        Kembalikan ke avatar awal
+                      </p>
                     </div>
                   </button>
                 )}
@@ -331,7 +349,10 @@ export default function ProfilePage() {
         className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 space-y-6"
       >
         {/* ---- Header ---- */}
-        <motion.div variants={itemVariants} className="flex items-center justify-between">
+        <motion.div
+          variants={itemVariants}
+          className="flex items-center justify-between"
+        >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30">
               <User className="w-6 h-6" />
@@ -340,7 +361,9 @@ export default function ProfilePage() {
               <h1 className="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
                 Edit Profil
               </h1>
-              <p className="text-gray-500 text-sm mt-0.5">Kelola informasi profil Anda</p>
+              <p className="text-gray-500 text-sm mt-0.5">
+                Kelola informasi profil Anda
+              </p>
             </div>
           </div>
 
@@ -450,8 +473,12 @@ export default function ProfilePage() {
                 <Activity className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-gray-900">Status Aktivitas</h3>
-                <p className="text-xs text-gray-500">Tentukan status Anda saat ini</p>
+                <h3 className="text-base font-bold text-gray-900">
+                  Status Aktivitas
+                </h3>
+                <p className="text-xs text-gray-500">
+                  Tentukan status Anda saat ini
+                </p>
               </div>
             </div>
 
@@ -491,9 +518,7 @@ export default function ProfilePage() {
                     </div>
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-200 ${
-                        isActive
-                          ? opt.radio
-                          : "border-gray-300"
+                        isActive ? opt.radio : "border-gray-300"
                       }`}
                     >
                       {isActive && (
@@ -527,8 +552,12 @@ export default function ProfilePage() {
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-gray-900">Tentang Saya</h3>
-                <p className="text-xs text-gray-500">Ceritakan diri Anda sehari-hari</p>
+                <h3 className="text-base font-bold text-gray-900">
+                  Tentang Saya
+                </h3>
+                <p className="text-xs text-gray-500">
+                  Ceritakan diri Anda sehari-hari
+                </p>
               </div>
             </div>
 
@@ -581,7 +610,11 @@ export default function ProfilePage() {
             >
               {isSaving ? (
                 <>
-                  <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                  <svg
+                    className="animate-spin w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
                     <circle
                       className="opacity-25"
                       cx="12"
@@ -641,7 +674,8 @@ export default function ProfilePage() {
 
 // ---- StatusBadge sub-component ----
 function StatusBadge({ status }) {
-  const opt = STATUS_OPTIONS.find((s) => s.value === status) || STATUS_OPTIONS[0];
+  const opt =
+    STATUS_OPTIONS.find((s) => s.value === status) || STATUS_OPTIONS[0];
   const Icon = opt.icon;
   return (
     <motion.div

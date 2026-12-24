@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
@@ -47,8 +52,14 @@ export default function ContactSection() {
       className="ln-contact"
       aria-labelledby="ln-contact-title"
     >
-      <div className="ln-contact__glow ln-contact__glow--a" aria-hidden="true" />
-      <div className="ln-contact__glow ln-contact__glow--b" aria-hidden="true" />
+      <div
+        className="ln-contact__glow ln-contact__glow--a"
+        aria-hidden="true"
+      />
+      <div
+        className="ln-contact__glow ln-contact__glow--b"
+        aria-hidden="true"
+      />
 
       <div className="ln-section-inner">
         <ScrollReveal className="ln-contact__head">
